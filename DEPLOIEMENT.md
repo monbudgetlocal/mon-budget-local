@@ -1,7 +1,8 @@
 # Déploiement
 
-L'application est hébergée sur shinyapps.io, compte `lavaud-vavasseur`,
-application `Mon_budget_local` (enregistrée dans `rsconnect/`).
+L'application est hébergée sur shinyapps.io, compte `monbudgetlocal`,
+application `Mon_budget_local` (enregistrée dans `rsconnect/`) :
+<https://monbudgetlocal.shinyapps.io/Mon_budget_local/>.
 
 ## Mettre en ligne une version
 

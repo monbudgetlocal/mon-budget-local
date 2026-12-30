@@ -52,7 +52,7 @@ if (length(ofgl) > 0) {
 if (essai) {
   message("Essai : rien n'est envoyé.")
 } else {
-  rsconnect::deployApp(".", appName = "Mon_budget_local", account = "lavaud-vavasseur",
+  rsconnect::deployApp(".", appName = "Mon_budget_local", account = "monbudgetlocal",
                        server = "shinyapps.io", appFiles = fichiers, forceUpdate = TRUE,
                        launch.browser = FALSE)
 }
