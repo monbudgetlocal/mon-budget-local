@@ -1,0 +1,353 @@
+/* Export d'une tuile en image (www/export_image.js, R/export_image.R) */
+
+/* Bouton « image » des tuiles, à côté de « ? » et de la Dirfi */
+.ve-image {
+  all: unset;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 1px solid var(--ve-trait);
+  color: var(--ve-discret);
+  background: #fff;
+  cursor: pointer;
+}
+.ve-image > svg { width: 12px; height: 12px; }
+.ve-image:hover,
+.ve-image:focus-visible {
+  border-color: var(--mbl-accent);
+  color: var(--mbl-accent);
+}
+@media print {
+  .ve-image { display: none !important; }
+}
+
+/* ---- Fenêtre ---- */
+body.exi-actif { overflow: hidden; }
+.exi-fond {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.2rem;
+  background: rgba(43, 36, 32, 0.45);
+}
+.exi-fenetre {
+  display: flex;
+  flex-direction: column;
+  width: min(1080px, 100%);
+  max-height: 100%;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 18px 50px rgba(43, 36, 32, 0.28);
+  overflow: hidden;
+  color: var(--mbl-ink);
+}
+.exi-tete {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.85rem 1.1rem;
+  border-bottom: 1px solid var(--ve-trait);
+}
+.exi-tete h2 {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+.exi-fermer {
+  all: unset;
+  display: inline-flex;
+  width: 28px;
+  height: 28px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  color: var(--ve-discret);
+  cursor: pointer;
+}
+.exi-fermer svg { width: 18px; height: 18px; }
+.exi-fermer:hover, .exi-fermer:focus-visible { background: #f4ede4; color: var(--mbl-ink); }
+.exi-corps {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  min-height: 0;
+  flex: 1;
+  overflow: hidden;
+}
+.exi-apercu {
+  min-width: 0;
+  padding: 1.1rem;
+  overflow: auto;
+  background: #f4efe8;
+}
+.exi-boite {
+  margin: 0 auto;
+  box-shadow: 0 2px 10px rgba(43, 36, 32, 0.14);
+  overflow: hidden;
+}
+.exi-echelle { transform-origin: 0 0; }
+/* Menus de réglage : dessin du menu « Affichage » des rubriques, posés à
+   plat ; les commandes copiées gardent leur dessin d'origine */
+.exi-reglages {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 0.9rem;
+  overflow-y: auto;
+  border-left: 1px solid var(--ve-trait);
+  background: #faf6f0;
+}
+.exi-reglages .mbl-affichage-menu {
+  position: static;
+  min-width: 0;
+  max-width: none;
+  box-shadow: none;
+  z-index: auto;
+}
+.exi-reglages .exi-miroir > .mbl-affichage-menu {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+}
+.exi-menu-titre {
+  margin: 0 0 0.1rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--mbl-muted);
+}
+.exi-reglages .exi-ligne-bloc {
+  flex-direction: column;
+  flex-wrap: nowrap;
+  align-items: stretch;
+}
+.exi-reglages .exi-ligne-bloc > span:first-child { flex: none; }
+.exi-reglages .exi-miroir { min-width: 0; }
+/* Période : contenu du panneau de la pastille, à plat */
+.exi-reglages .mbl-periode-panneau {
+  position: static;
+  width: auto;
+  padding: 0;
+  border: 0;
+  box-shadow: none;
+  animation: none;
+  font-size: 0.84rem;
+}
+.exi-reglages .mbl-periode-panneau > .mbl-feuille-titre { display: none; }
+.exi-reglages .mbl-periode-panneau .mbl-feuille-raccourcis button { min-height: 32px; font-size: 0.82rem; }
+.exi-reglages .mbl-periode-panneau .mbl-feuille-bornes { margin-top: 0.5rem; padding-top: 0.5rem; }
+/* Commandes de la tuile : sur une ou plusieurs lignes, sans marges propres */
+.exi-reglages .sf-commandes-tuile,
+.exi-reglages .il-palmares-commandes,
+.exi-reglages .il-taux-entete,
+.exi-reglages .il-bt-impots {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0;
+  justify-content: flex-start;
+}
+.exi-reglages .il-taux-entete .mbl-annee-tuile { max-width: 100%; }
+.exi-reglages .ex-variables { display: grid; gap: 0.6rem; margin: 0; }
+.exi-reglages .cmp-segments { flex-wrap: wrap; }
+.exi-ligne-curseur,
+.exi-curseur { width: 100%; }
+.exi-curseur { accent-color: var(--mbl-accent); }
+.exi-dimensions,
+.exi-astuce {
+  margin: 0;
+  font-size: 0.75rem;
+  color: var(--ve-discret);
+}
+.exi-apercu .sf-legende-item--bascule,
+.exi-apercu .il-cat-legende li[data-bloc] { cursor: pointer; }
+.exi-pied {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.75rem 1.1rem;
+  border-top: 1px solid var(--ve-trait);
+}
+.exi-message {
+  flex: 1;
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--ve-discret);
+}
+.exi-annuler,
+.exi-valider {
+  all: unset;
+  box-sizing: border-box;
+  height: 34px;
+  padding: 0 1rem;
+  border-radius: 10px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.exi-annuler { border: 1px solid var(--ve-trait); color: var(--mbl-ink); }
+.exi-annuler:hover { border-color: var(--mbl-accent); color: var(--mbl-accent); }
+.exi-valider { background: var(--mbl-accent); color: #fff; }
+.exi-donnees { align-self: flex-start; margin-top: 0.2rem; }
+.exi-valider:hover { filter: brightness(0.95); }
+.exi-valider:disabled { opacity: 0.6; cursor: wait; }
+
+@media (max-width: 760px) {
+  .exi-fond { padding: 0; }
+  .exi-fenetre { width: 100%; height: 100%; border-radius: 0; }
+  .exi-corps { grid-template-columns: 1fr; overflow-y: auto; }
+  .exi-apercu { overflow: visible; padding: 0.8rem; }
+  .exi-reglages { border-left: 0; border-top: 1px solid var(--ve-trait); overflow: visible; }
+}
+
+/* ---- Cadre de l'image : surtête, tuile sans commandes, source ---- */
+.exi-cadre {
+  box-sizing: border-box;
+  padding: 18px 22px 14px;
+  background: #fff;
+  color: var(--mbl-ink);
+}
+.exi-surtete {
+  margin: 0 0 4px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--mbl-accent);
+}
+.exi-source {
+  margin: 12px 0 0;
+  padding-top: 8px;
+  border-top: 1px solid var(--ve-trait);
+  font-size: 0.7rem;
+  color: var(--ve-discret);
+}
+.exi-cadre.exi-sans-surtete .exi-surtete { display: none; }
+.exi-cadre .exi-ancetre {
+  display: block !important;
+  position: static !important;
+  width: auto !important;
+  max-width: none !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: none !important;
+  box-shadow: none !important;
+}
+.exi-cadre .exi-carte {
+  position: static;
+  width: auto !important;
+  max-width: none !important;
+  height: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  background: none !important;
+  overflow: visible !important;
+}
+.exi-cadre .exi-carte::before,
+.exi-cadre .exi-carte::after { display: none !important; }
+.exi-cadre .exi-retenues {
+  margin: 4px 0 0;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--mbl-muted);
+}
+.exi-cadre .exi-precision { font-weight: 600; color: var(--mbl-muted); }
+
+/* Boutons et commandes : jamais dans l'image */
+.exi-cadre .ve-carte-actions,
+.exi-cadre .sf-commandes-tuile,
+.exi-cadre .sf-comparer,
+.exi-cadre .sf-lien-strate,
+.exi-cadre .il-palmares-commandes,
+.exi-cadre .il-palmares-suite,
+.exi-cadre .il-bouton-face,
+.exi-cadre .il-taux-entete,
+.exi-cadre .il-bt-impots,
+.exi-cadre .il-bilan-detail > summary,
+.exi-cadre .il-bilan-detail:not([open]),
+.exi-cadre .sf-legende-item--bascule[aria-pressed="false"] {
+  display: none !important;
+}
+.exi-cadre.exi-sans-question .exi-carte > .ve-question { display: none; }
+.exi-cadre.exi-sans-notes .exi-carte :is(.sf-explication, .sf-lecture, .il-contrib-note, .il-taux-autres, .ex-note) {
+  display: none !important;
+}
+.exi-cadre .il-taux-autres[open] > summary,
+.exi-cadre .il-taux-autres > summary { pointer-events: none; }
+
+/* Classement des impôts : tous les impôts, sur deux colonnes */
+.exi-cadre .il-palmares-defile {
+  max-height: none !important;
+  overflow: visible !important;
+  -webkit-mask-image: none !important;
+  mask-image: none !important;
+}
+.exi-cadre .il-palmares-liste {
+  columns: 2;
+  column-gap: 28px;
+}
+.exi-cadre .il-palmares-liste > * {
+  break-inside: avoid;
+}
+
+/* Tableau « face à face » : en entier */
+.exi-cadre .cmp-face-defile {
+  overflow: visible !important;
+  max-height: none !important;
+}
+.exi-reglages [hidden] { display: none !important; }
+.exi-reglages .mbl-affichage-ligne { flex-wrap: wrap; }
+.exi-reglages .il-contrib-filtres,
+.exi-reglages .il-commandes-droite { flex-wrap: wrap; justify-content: flex-start; margin: 0; }
+/* Ni animation ni transition dans l'aperçu : l'image est prise à l'état final */
+.exi-cadre *,
+.exi-cadre *::before,
+.exi-cadre *::after { animation: none !important; transition: none !important; }
+/* Commandes copiées : passent à la ligne dans la colonne des réglages */
+.exi-reglages .exi-miroir .mbl-affichage-ligne,
+.exi-reglages .exi-miroir .mbl-segments,
+.exi-reglages .exi-miroir .rd-interrupteur,
+.exi-reglages .exi-miroir [class*="-ligne"] { flex-wrap: wrap; max-width: 100%; }
+.exi-reglages .exi-miroir .mbl-affichage-menu,
+.exi-reglages .exi-miroir [class*="affichage-menu"] { position: static; min-width: 0; max-width: 100%; box-shadow: none; }
+/* Groupe de comparaison : quatre choix sur deux colonnes */
+.exi-reglages .cmp-segments {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-radius: 14px;
+}
+.exi-reglages .cmp-segments button {
+  padding: 0.3rem 0.5rem;
+  font-size: 0.76rem;
+  border-radius: 11px;
+  white-space: normal;
+}
+/* Ligne de réglage trop longue : le choix passe dessous, calé à droite
+   comme sur les autres lignes (ex. Disposition, Textes « Comprendre ») */
+.exi-reglages .mbl-affichage-ligne:not(.exi-ligne-bloc) > :last-child:not(:first-child) { margin-left: auto; }
+
+/* Téléphone : l'aperçu garde une hauteur bornée (il défile en lui-même),
+   pour que les réglages restent à portée sous lui */
+@media (max-width: 760px) {
+  .exi-apercu { max-height: 42vh; overflow: auto; }
+}
+/* Choix posé sous son libellé (ligne en bloc) : boutons répartis sur toute
+   la largeur de la pilule */
+.exi-reglages .exi-ligne-bloc > .mbl-segments > button { flex: 1 1 0; }
+/* Téléphone : fenêtre en une colonne qui défile d'un bloc (une grille
+   écraserait l'aperçu borné) */
+@media (max-width: 760px) {
+  .exi-corps { display: block; }
+}

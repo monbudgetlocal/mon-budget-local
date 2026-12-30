@@ -1,0 +1,182 @@
+/* Commandes communes à toutes les rubriques ----------------------------------
+   Quatre familles, un seul dessin chacune (chargée après les feuilles des
+   rubriques, voir app.R) :
+   1. Sélecteur exclusif (un choix parmi plusieurs) : pilule crème, choix
+      actif en blanc. Taille compacte par défaut (tuiles, menus) ; taille
+      grande pour le choix principal d'une rubrique (.mbl-segments--grand).
+      Classes : .mbl-segments, .rd-interrupteur (dont .sf-vue), .il-palmares-tri.
+   2. Case à cocher discrète (afficher / masquer) : .sf-bascule.
+   3. Lien d'action « + … » : .sf-lien-strate, .sf-comparer-bouton, .ex-ajouter.
+   4. Bouton secondaire bordé : « Affichage », export, « Voir la suite »…
+   ------------------------------------------------------------------------- */
+
+/* 1. Sélecteur exclusif ---------------------------------------------------- */
+.mbl-segments,
+.rd-interrupteur,
+.il-palmares-tri {
+  display: inline-flex;
+  align-items: stretch;
+  gap: 0;
+  padding: 2px;
+  border: 1px solid var(--ve-trait);
+  border-radius: 999px;
+  background: #faf6f0;
+  box-shadow: none;
+  overflow: visible;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+.mbl-segments button,
+.rd-interrupteur button,
+.il-palmares-tri button {
+  all: unset;
+  box-sizing: border-box;
+  border-radius: 999px;
+  padding: 0.2rem 0.65rem;
+  font-family: inherit;
+  font-size: 0.76rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--ve-discret);
+  white-space: nowrap;
+  text-align: center;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+}
+.mbl-segments button:hover,
+.rd-interrupteur button:hover,
+.il-palmares-tri button:hover {
+  color: var(--mbl-ink);
+}
+.mbl-segments button.actif,
+.mbl-segments button[aria-pressed="true"],
+.rd-interrupteur button.actif,
+.rd-interrupteur button[aria-pressed="true"],
+.il-palmares-tri button[aria-pressed="true"] {
+  background: #fff;
+  color: var(--mbl-ink);
+  box-shadow: 0 1px 2px rgba(43, 36, 32, 0.15);
+}
+.mbl-segments button:focus-visible,
+.rd-interrupteur button:focus-visible,
+.il-palmares-tri button:focus-visible {
+  outline: 2px solid var(--mbl-accent);
+  outline-offset: 1px;
+}
+.mbl-segments button:disabled,
+.rd-interrupteur button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+/* Grande taille : choix principal d'une rubrique (Fonctionnement /
+   Investissement ; groupe de comparaison) */
+.mbl-segments--grand {
+  padding: 3px;
+}
+.mbl-segments--grand button {
+  padding: 0.38rem 1rem;
+  font-size: 0.88rem;
+}
+.mbl-segments--grand button.actif,
+.mbl-segments--grand button[aria-pressed="true"] {
+  color: var(--mbl-accent);
+}
+@media (max-width: 640px) {
+  .mbl-segments--grand button {
+    padding: 0.38rem 0.6rem;
+    font-size: 0.84rem;
+    white-space: normal;
+  }
+}
+
+/* 2. Case à cocher discrète : ni ovale ni surbrillance, seule la case
+   se remplit quand elle est cochée --------------------------------------- */
+.sf-bascule,
+.sf-bascule:has(input:checked) {
+  padding: 0.18rem 0.1rem;
+  border-color: transparent;
+  background: transparent;
+  color: var(--mbl-muted);
+  font-size: 0.76rem;
+  font-weight: 500;
+  line-height: 1.3;
+  gap: 0.4rem;
+}
+.sf-bascule:hover {
+  border-color: transparent;
+  color: var(--mbl-ink);
+}
+.sf-bascule:hover input:not(:checked) {
+  border-color: var(--mbl-accent);
+}
+.sf-bascule input {
+  width: 13px;
+  height: 13px;
+}
+.sf-bascule input::after {
+  width: 7px;
+  height: 3px;
+}
+
+/* 3. Lien d'action « + … » ------------------------------------------------- */
+.sf-lien-strate,
+.sf-comparer-bouton,
+.ex-ajouter {
+  all: unset;
+  justify-self: start;
+  align-self: center;
+  cursor: pointer;
+  font-size: 0.78rem;
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--mbl-muted);
+  border-bottom: 1px dotted currentColor;
+}
+.ex-ajouter {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--mbl-accent);
+}
+.sf-lien-strate:hover,
+.sf-lien-strate:focus-visible,
+.sf-comparer-bouton:hover,
+.sf-comparer-bouton:focus-visible,
+.sf-comparer[open] > .sf-comparer-bouton,
+.ex-ajouter:hover,
+.ex-ajouter:focus-visible {
+  color: var(--mbl-accent);
+  border-bottom-style: solid;
+}
+
+/* 4. Bouton secondaire bordé : « Affichage » de l'Explorateur sur le modèle
+   du bouton « Affichage » des en-têtes de rubrique */
+.ex-affichage > summary {
+  list-style: none;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  height: 30px;
+  padding: 0 0.7rem;
+  border: 1px solid var(--ve-trait);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--mbl-ink);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.ex-affichage > summary:hover,
+.ex-affichage[open] > summary {
+  border-color: var(--mbl-accent);
+  color: var(--mbl-accent);
+}
+/* Liste déroulante d'appoint dans une ligne de commandes : même hauteur et
+   même arrondi que les sélecteurs exclusifs */
+.ex-autre-presentation {
+  height: 26px;
+  padding: 0 1.6rem 0 0.7rem;
+  border-radius: 999px;
+  background-color: #faf6f0;
+  font-size: 0.76rem;
+}

@@ -1,0 +1,239 @@
+/* Bouton « Comprendre » : pictogramme seul (le libellé reste lu par les
+   lecteurs d'écran), définition, analyse et précautions de la tuile */
+.dirfi {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 1px solid #d9cbbd;
+  color: #7a5a44;
+  background: #fbf6f0;
+  cursor: pointer;
+  z-index: 3;
+}
+.dirfi > svg { width: 14px; height: 14px; flex: none; }
+.dirfi-libelle { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.dirfi:hover, .dirfi:focus-visible, .dirfi--ouvert {
+  border-color: var(--mbl-accent);
+  color: #fff;
+  background: var(--mbl-accent);
+  outline: none;
+}
+@media (max-width: 520px) {
+  .dirfi { width: 26px; height: 26px; }
+}
+
+/* Contenu source de la vue zoom : jamais affiché en place */
+.dirfi-bulle { display: none !important; }
+
+/* ---- Vue zoom : tuile agrandie au centre + panneau de la Dirfi ---- */
+body.dirfi-zoom-actif { overflow: hidden; }
+.dirfi-repere { visibility: hidden; }
+.dirfi-zoom {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4vh 4vw;
+  overflow: auto;
+}
+.dirfi-zoom-fond {
+  position: fixed;
+  inset: 0;
+  background: rgba(43, 36, 32, 0.46);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+  animation: dirfi-fondu-entree 0.32s ease both;
+}
+.dirfi-zoom-fermer {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: none;
+  background: #fff;
+  color: var(--mbl-ink);
+  box-shadow: 0 4px 14px rgba(43, 36, 32, 0.25);
+  cursor: pointer;
+  animation: dirfi-fondu-entree 0.32s ease both;
+}
+.dirfi-zoom-fermer svg { width: 20px; height: 20px; }
+.dirfi-zoom-fermer:hover, .dirfi-zoom-fermer:focus-visible { background: var(--mbl-accent); color: #fff; outline: none; }
+.dirfi-zoom-scene {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(300px, 1fr);
+  gap: 1.25rem;
+  align-items: start;
+  width: min(1280px, 100%);
+}
+.dirfi-zoom-scene--seule { grid-template-columns: minmax(0, 620px); justify-content: center; }
+.dirfi-zoom-carte { min-width: 0; max-height: 92vh; max-height: 92dvh; overflow: auto; border-radius: 16px; }
+.dirfi-zoom-carte > .ve-carte,
+.ve-carte.dirfi-fantome--zoom {
+  margin: 0;
+  padding: 1.4rem 1.5rem;
+  font-size: 1.04rem;
+  box-shadow: 0 24px 60px rgba(43, 36, 32, 0.32);
+}
+.dirfi-zoom-carte > .ve-carte .ve-titre,
+.dirfi-fantome--zoom .ve-titre { font-size: 1.3rem; }
+/* Copie figée qui vole entre la rubrique et la vue zoom */
+.ve-carte.dirfi-fantome {
+  position: fixed;
+  z-index: 1;
+  margin: 0;
+  pointer-events: none;
+  transform-origin: 0 0;
+  will-change: transform, opacity;
+}
+
+/* Panneau */
+.dirfi-panneau {
+  max-height: 92vh;
+  max-height: 92dvh; /* sans la barre d'adresse des mobiles */
+  overflow: auto;
+  padding: 1.2rem 1.3rem 1.1rem;
+  border-radius: 16px;
+  background: #fff;
+  color: var(--mbl-ink);
+  box-shadow: 0 24px 60px rgba(43, 36, 32, 0.32);
+  font-size: 0.92rem;
+  line-height: 1.55;
+  animation: dirfi-panneau-entree 0.46s 0.14s cubic-bezier(.22, .8, .24, 1) both;
+}
+.dirfi-entete {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 1rem;
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid #f1ebe2;
+}
+.dirfi-entete > svg {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  padding: 9px;
+  border-radius: 50%;
+  background: var(--mbl-accent);
+  color: #fff;
+}
+.dirfi-entete-texte { display: flex; flex-direction: column; font-weight: 700; font-size: 1.08rem; color: var(--mbl-accent); }
+.dirfi-entete-sujet { font-weight: 500; font-size: 0.82rem; color: #8a7d72; }
+
+.dirfi-section {
+  padding: 0.75rem 0.9rem 0.6rem;
+  border-radius: 12px;
+  background: #faf6f1;
+  animation: dirfi-section-entree 0.4s cubic-bezier(.22, .8, .24, 1) both;
+}
+.dirfi-section + .dirfi-section { margin-top: 0.7rem; }
+.dirfi-section:nth-of-type(2) { animation-delay: 0.22s; }
+.dirfi-section:nth-of-type(3) { animation-delay: 0.29s; }
+.dirfi-section:nth-of-type(4) { animation-delay: 0.36s; }
+.dirfi-section:nth-of-type(5) { animation-delay: 0.43s; }
+.dirfi-section--analyse { background: #f6efe6; box-shadow: inset 3px 0 0 var(--mbl-accent); }
+.dirfi-section--precautions { background: #fdf5e4; }
+.dirfi-section--precautions .dirfi-intertitre { color: #a26a10; }
+.dirfi-section--definition { background: #f3f4f6; }
+.dirfi-section--definition .dirfi-intertitre { color: #4d5661; }
+/* Détail technique (comptes, sources), replié sous la définition */
+.dirfi-calcul { margin-top: 0.35rem; font-size: 0.84rem; color: #5b6470; }
+.dirfi-calcul summary { cursor: pointer; font-weight: 600; color: #4d5661; }
+.dirfi-calcul summary:hover { text-decoration: underline; }
+.dirfi-calcul p { margin: 0.35rem 0 0; }
+.dirfi-section--a_voir { background: #edf5f8; }
+.dirfi-section--a_voir .dirfi-intertitre { color: #2f6f8f; }
+.dirfi-intertitre {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-bottom: 0.35rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--mbl-accent);
+}
+.dirfi-intertitre svg { width: 15px; height: 15px; }
+.dirfi-section p { margin: 0 0 0.4rem; }
+.dirfi-section p:last-child { margin-bottom: 0.15rem; }
+.dirfi-lien {
+  display: inline-block;
+  padding: 0.25rem 0.65rem;
+  border-radius: 10px;
+  background: #fff;
+  border: 1px solid #c7dde6;
+  color: #2f6f8f;
+  font-weight: 600;
+  text-decoration: none;
+}
+.dirfi-lien::after { content: " →"; }
+.dirfi-lien:hover, .dirfi-lien:focus-visible { background: #2f6f8f; border-color: #2f6f8f; color: #fff; outline: none; }
+
+/* Fermeture : le fond et le panneau s'effacent pendant que la tuile repart */
+.dirfi-zoom--fermeture .dirfi-zoom-fond,
+.dirfi-zoom--fermeture .dirfi-zoom-fermer { animation: dirfi-fondu-sortie 0.4s ease-in both; }
+.dirfi-zoom--fermeture .dirfi-panneau { animation: dirfi-panneau-sortie 0.22s ease both; }
+
+@keyframes dirfi-fondu-entree { from { opacity: 0; } }
+@keyframes dirfi-fondu-sortie { to { opacity: 0; } }
+@keyframes dirfi-panneau-entree { from { opacity: 0; transform: translateX(-28px) scale(0.97); } }
+@keyframes dirfi-panneau-sortie { to { opacity: 0; transform: translateX(-16px) scale(0.98); } }
+@keyframes dirfi-section-entree { from { opacity: 0; transform: translateY(8px); } }
+
+/* Écran étroit : tuile au-dessus, panneau en dessous, la vue défile */
+@media (max-width: 880px) {
+  .dirfi-zoom { align-items: flex-start; padding: 64px 12px 24px; }
+  .dirfi-zoom-scene { grid-template-columns: minmax(0, 1fr); }
+  .dirfi-zoom-carte, .dirfi-panneau { max-height: none; overflow: visible; }
+  .dirfi-zoom-carte > .ve-carte,
+.ve-carte.dirfi-fantome--zoom { padding: 1rem; font-size: 1rem; }
+  @keyframes dirfi-panneau-entree { from { opacity: 0; transform: translateY(24px); } }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dirfi-zoom *, .dirfi-zoom { animation: none !important; }
+}
+@media print { .dirfi, .dirfi-zoom { display: none !important; } }
+
+/* Boutons ronds des tuiles (Comprendre, Exporter, aller à la rubrique) :
+   même taille et même dessin, alignés sur le bouton Comprendre */
+.ve-carte-actions { align-items: center; }
+.ve-carte-actions .ve-image,
+.ve-carte-actions .ve-aller {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-color: #d9cbbd;
+  color: #7a5a44;
+  background: #fbf6f0;
+  line-height: 1;
+}
+.ve-carte-actions .ve-image > svg { width: 13px; height: 13px; }
+.ve-carte-actions .ve-aller > svg { width: 13px; height: 13px; }
+.ve-carte-actions .ve-image:hover,
+.ve-carte-actions .ve-image:focus-visible {
+  border-color: var(--mbl-accent);
+  color: #fff;
+  background: var(--mbl-accent);
+}
+@media (max-width: 520px) {
+  .ve-carte-actions { gap: 0.4rem; }
+  .ve-carte-actions .ve-image,
+  .ve-carte-actions .ve-aller { width: 26px; height: 26px; }
+}

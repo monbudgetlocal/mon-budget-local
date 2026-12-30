@@ -1,0 +1,177 @@
+/* Rubrique Intercommunalité (R/mod_intercommunalite.R) */
+
+.ic {
+  --ic-epci: #b5542d;
+  --ic-syndicat: #2f6f8f;
+  --ic-via: #6f8fa3;
+  --ic-commune: #5a6e3a;
+  --ic-incertain: #9cc0d6;
+}
+
+/* Pastilles d'acteurs */
+.ic-acteur {
+  display: inline-block;
+  padding: 0.12rem 0.55rem;
+  margin: 0.1rem 0.25rem 0.1rem 0;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  line-height: 1.35;
+  border: 1px solid currentColor;
+  background: #fff;
+}
+.ic-acteur--epci { color: var(--ic-epci); background: #f8ebe5; }
+.ic-acteur--syndicat { color: var(--ic-syndicat); background: #e8f0f4; }
+.ic-acteur--via_epci { color: var(--ic-via); border-style: dashed; }
+.ic-acteur--commune { color: var(--ic-commune); border-color: var(--ve-trait); }
+.ic-legende { margin: 0.2rem 0 0.7rem; }
+.ic-legende .ic-acteur { font-size: 0.75rem; }
+
+/* Qui fait quoi : thèmes en grille fluide, une ligne par domaine, un carré
+   par compétence ; légende en pied de tuile */
+.ic-themes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+  gap: 1rem 1.6rem;
+  margin-top: 0.6rem;
+}
+.ic-theme { min-width: 0; }
+.ic-theme-titre {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 0 0.35rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid var(--ve-trait);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+.ic-theme-icone {
+  display: inline-flex;
+  width: 1.7rem;
+  height: 1.7rem;
+  padding: 0.3rem;
+  border-radius: 50%;
+  background: #f3ece3;
+  color: #6b5d50;
+  flex: 0 0 auto;
+}
+.ic-theme-icone svg { width: 100%; height: 100%; }
+.ic-theme-titre > span:nth-child(2) { flex: 1 1 9rem; }
+.ic-theme-compte {
+  margin-left: auto;
+  font-size: 0.74rem;
+  font-weight: 400;
+  color: var(--ve-discret);
+  white-space: nowrap;
+}
+.ic-ligne { padding: 0.3rem 0 0.4rem; }
+.ic-domaine { display: block; margin-bottom: 0.25rem; font-size: 0.8rem; color: #4a3f37; }
+.ic-carres { display: flex; flex-wrap: wrap; gap: 4px; }
+.ic-legende {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 1rem;
+  padding-top: 0.6rem;
+  border-top: 1px solid var(--ve-trait);
+}
+.ic-legende-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin: 0.1rem 1rem 0.1rem 0;
+  font-size: 0.75rem;
+  color: var(--ve-discret);
+}
+.ic-legende .ic-carre { width: 12px; height: 12px; }
+.ic-carre {
+  display: inline-flex;
+  width: 22px;
+  height: 22px;
+  border-radius: 4px;
+  overflow: hidden;
+  flex: 0 0 auto;
+}
+.ic-carres .ic-carre { cursor: pointer; }
+.ic-carres .ic-carre:hover,
+.ic-carres .ic-carre:focus-visible,
+.ic-carre.ic-actif { outline: 2px solid #2b2420; outline-offset: 1px; }
+.ic-carre--epci,
+.ic-carre--mixte,
+.ic-carre--mixte_incertain { background: var(--ic-epci); }
+.ic-carre--syndicat { background: var(--ic-syndicat); }
+.ic-carre--incertain { background: var(--ic-incertain); }
+.ic-carre--commune { background: var(--ic-commune); }
+.ic-carre i { display: block; width: 50%; height: 100%; margin-left: 50%; }
+.ic-carre--mixte i { background: var(--ic-syndicat); }
+.ic-carre--mixte_incertain i { background: var(--ic-incertain); }
+.ic-epingle { margin-top: 0.3rem; font-size: 0.8rem; color: #4a3f37; }
+.ic-epingle:empty { display: none; }
+.ic-epingle strong { font-weight: 600; }
+.ic-bulle {
+  position: absolute;
+  z-index: 50;
+  max-width: 19rem;
+  padding: 0.45rem 0.6rem;
+  background: #fff;
+  border: 1px solid var(--ve-trait, #e7ded2);
+  border-radius: 6px;
+  box-shadow: 0 4px 14px rgba(43, 36, 32, 0.12);
+  font-size: 0.8rem;
+  line-height: 1.4;
+  color: #2b2420;
+  pointer-events: none;
+}
+.ic-bulle strong { display: block; }
+.ic-bulle small { display: block; margin-top: 0.2rem; color: var(--ve-discret, #8c7d6e); }
+
+/* Partage des dépenses */
+.ic-barres { margin-bottom: 0.9rem; }
+.ic-barre { margin: 0.45rem 0; }
+.ic-barre-titre { font-size: 0.82rem; color: var(--ve-discret); margin-bottom: 0.2rem; }
+.ic-barre-piste {
+  display: flex;
+  height: 1.6rem;
+  border-radius: 6px;
+  overflow: hidden;
+  font-size: 0.78rem;
+  color: #fff;
+}
+.ic-barre-epci,
+.ic-barre-communes {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+}
+.ic-barre-epci { background: var(--ic-epci); }
+.ic-barre-communes { background: var(--ic-commune); }
+
+.ic-discret { color: var(--ve-discret); }
+.ic-vide, .ic-note { font-size: 0.84rem; color: var(--ve-discret); }
+
+/* Tuile d'intégration : l'intercommunalité à gauche, la commune à droite */
+.ic-colonnes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr));
+  gap: 0.6rem 2rem;
+  align-items: start;
+}
+.ic-sous-titre--premier { margin-top: 0.2rem; }
+
+/* Note de contexte en bas des autres rubriques, sous les tuiles */
+.ic-note-contexte {
+  display: flex;
+  gap: 0.5rem;
+  align-items: flex-start;
+  margin: 1rem 0 0.8rem;
+  padding: 0.5rem 0.75rem;
+  background: #f8f3ec;
+  border: 1px solid var(--ve-trait, #e7ded2);
+  border-radius: 8px;
+  font-size: 0.84rem;
+  color: #4a3f37;
+}
+.ic-note-contexte svg { flex: 0 0 auto; width: 1rem; height: 1rem; margin-top: 0.1rem; color: #b5542d; }
+.ic-note-contexte .dirfi-lien { white-space: nowrap; }
+.ic-barres .ic-colonnes { gap: 0.4rem 2rem; }

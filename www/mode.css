@@ -1,0 +1,1416 @@
+/* Mise en page commune aux modes (citoyen, exploration) — topbar,
+   menu dépliable, sélecteur de collectivité, rubriques */
+
+.mbl-page {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #faf6f1 0%, #ffffff 55%);
+  --mbl-accent: var(--mbl-citoyen);
+  --mbl-accent-soft: var(--mbl-citoyen-soft);
+}
+.mbl-page--exploration {
+  --mbl-accent: var(--mbl-exploration);
+  --mbl-accent-soft: var(--mbl-exploration-soft);
+}
+
+.mbl-topbar-wrap {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid #ece3d7;
+}
+
+.mbl-topbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.6rem 1rem;
+  padding: 0.85rem 1.5rem 0.7rem;
+}
+
+.mbl-selecteur-bar {
+  padding: 0 1.5rem 0.9rem;
+}
+
+.mbl-topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.mbl-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  border: 1px solid #e7ded2;
+  background: #fff;
+  color: var(--mbl-ink);
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+.mbl-icon-btn:hover {
+  background: #f1e9de;
+  border-color: #ddd2c2;
+}
+.mbl-icon-btn svg {
+  width: 19px;
+  height: 19px;
+}
+
+/* Page précédente / suivante : deux boutons accolés */
+.mbl-historique {
+  display: inline-flex;
+}
+.mbl-historique .mbl-icon-btn {
+  width: 32px;
+}
+.mbl-historique .mbl-icon-btn:first-child {
+  border-radius: 10px 0 0 10px;
+}
+.mbl-historique .mbl-icon-btn:last-child {
+  border-radius: 0 10px 10px 0;
+  border-left: none;
+}
+
+.mbl-topbar-divider {
+  width: 1px;
+  height: 24px;
+  background: #e7ded2;
+}
+
+.mbl-topbar-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.5rem 0.9rem;
+  border-radius: 10px;
+  border: 1px solid #e7ded2;
+  background: #fff;
+  color: var(--mbl-ink);
+  font-size: 0.88rem;
+  font-weight: 550;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+/* Shiny enveloppe le label d'un actionButton/actionLink dans
+   <span class="action-label">, qui doit être lui-même flex pour que
+   l'icône et le texte se centrent correctement l'un par rapport à l'autre. */
+.mbl-topbar-btn .action-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+.mbl-topbar-btn svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+.mbl-topbar-btn:hover {
+  background: var(--mbl-accent-soft);
+  border-color: var(--mbl-accent);
+  color: var(--mbl-accent);
+}
+
+.mbl-topbar-title {
+  margin-left: 0.25rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--mbl-muted);
+}
+
+.mbl-body {
+  padding: 3rem 1.5rem 4rem;
+  max-width: 980px;
+  margin: 0 auto;
+}
+
+.tile-card--section:hover {
+  border-color: var(--mbl-accent);
+}
+.tile-card--section .tile-icon {
+  background: var(--mbl-accent-soft);
+  color: var(--mbl-accent);
+}
+
+.mbl-section-placeholder {
+  max-width: 640px;
+  margin: 2rem auto 0;
+  text-align: center;
+}
+.mbl-section-placeholder h2 {
+  font-size: 1.5rem;
+  color: var(--mbl-ink);
+  margin-bottom: 0.5rem;
+}
+.mbl-section-placeholder p {
+  color: var(--mbl-muted);
+  line-height: 1.6;
+}
+.mbl-section-contexte {
+  display: inline-block;
+  margin: 0.4rem 0 0;
+  padding: 0.45rem 0.8rem;
+  border-radius: 8px;
+  background: var(--mbl-accent-soft);
+  color: var(--mbl-ink);
+  font-size: 0.9rem;
+}
+
+.mbl-reessayer {
+  margin-top: 0.5rem;
+  padding: 0.3rem 0.9rem;
+  border: 1px solid #d9cbbd;
+  border-radius: 999px;
+  background: #fbf6f0;
+  color: var(--mbl-ink);
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+.mbl-reessayer:hover { background: #fff; }
+.mbl-reessayer:disabled { opacity: 0.6; cursor: wait; }
+
+.mbl-section-note {
+  margin-top: 1rem;
+  font-size: 0.85rem;
+  font-style: italic;
+  color: #8c7d6e;
+}
+
+/* Menu latéral dépliable */
+.mbl-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(45, 35, 25, 0.28);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+  z-index: 30;
+}
+.mbl-backdrop.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.mbl-sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 280px;
+  background: #ffffff;
+  border-right: 1px solid #e7ded2;
+  box-shadow: 8px 0 24px rgba(60, 45, 30, 0.08);
+  transform: translateX(-100%);
+  transition: transform 0.22s ease;
+  z-index: 40;
+  padding: 1.25rem 1rem;
+  overflow-y: auto;
+}
+.mbl-sidebar.open {
+  transform: translateX(0);
+}
+
+.mbl-sidebar-header {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--mbl-muted);
+  padding: 0.4rem 0.6rem 0.9rem;
+}
+
+/* Menu : une section par mode, à sa couleur */
+.mbl-nav-section {
+  --mbl-accent: var(--mbl-citoyen);
+  --mbl-accent-soft: var(--mbl-citoyen-soft);
+  padding-bottom: 0.6rem;
+  margin-bottom: 0.6rem;
+  border-bottom: 1px solid #efe7dc;
+}
+.mbl-nav-section:last-child {
+  border-bottom: none;
+}
+.mbl-nav-section--exploration {
+  --mbl-accent: var(--mbl-exploration);
+  --mbl-accent-soft: var(--mbl-exploration-soft);
+}
+.mbl-nav-section-titre {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0.6rem 0.4rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--mbl-accent);
+}
+.mbl-nav-section-titre svg {
+  width: 15px;
+  height: 15px;
+}
+.mbl-nav-section-ici {
+  margin-left: auto;
+  padding: 0.1rem 0.45rem;
+  border-radius: 999px;
+  background: var(--mbl-accent-soft);
+  font-size: 0.68rem;
+  font-weight: 600;
+  text-transform: none;
+  letter-spacing: 0;
+}
+.mbl-nav-section:not(.mbl-nav-section--courant) .mbl-navlink {
+  color: var(--mbl-muted);
+}
+.mbl-nav-section:not(.mbl-nav-section--courant) .mbl-navlink:hover,
+.mbl-nav-section:not(.mbl-nav-section--courant) .mbl-navlink:focus {
+  color: var(--mbl-accent);
+}
+
+.mbl-navlink {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.65rem 0.6rem;
+  border-radius: 10px;
+  color: var(--mbl-ink);
+  text-decoration: none;
+  font-size: 0.92rem;
+  font-weight: 550;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.mbl-navlink:hover,
+.mbl-navlink:focus {
+  background: var(--mbl-accent-soft);
+  color: var(--mbl-accent);
+  text-decoration: none;
+  outline: none;
+}
+/* Rubrique où l'on se trouve : même pastille que le mode courant */
+.mbl-navlink.mbl-navlink--actif {
+  background: var(--mbl-accent-soft);
+  color: var(--mbl-accent);
+  font-weight: 700;
+  box-shadow: inset 3px 0 0 var(--mbl-accent);
+}
+.mbl-navlink .action-label {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+.mbl-navlink-icon {
+  display: flex;
+  width: 22px;
+  height: 22px;
+  color: inherit;
+}
+.mbl-navlink-icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+@media (max-width: 640px) {
+  .mbl-topbar-title {
+    order: 3;
+    width: 100%;
+    margin-top: 0.4rem;
+  }
+}
+
+/* Sélecteur de collectivité (recherche dans toutes les strates) */
+.mbl-selecteur {
+  display: flex;
+  align-items: stretch;
+  max-width: 620px;
+}
+
+.mbl-selecteur .form-group {
+  margin-bottom: 0;
+}
+
+.mbl-selecteur-recherche {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+}
+
+.mbl-selecteur-icon {
+  position: absolute;
+  top: 0;
+  left: 0.65rem;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  color: var(--mbl-muted);
+  pointer-events: none;
+}
+.mbl-selecteur-icon svg {
+  width: 16px;
+  height: 16px;
+}
+
+.mbl-selecteur-recherche input {
+  box-sizing: border-box;
+  width: 100%;
+  height: 38px;
+  border: 1px solid #e7ded2;
+  border-radius: 10px;
+  padding: 0 2.1rem;
+  font-size: 0.88rem;
+  color: var(--mbl-ink);
+  background: #fff;
+}
+.mbl-selecteur-recherche input:focus {
+  outline: none;
+  border-color: var(--mbl-accent);
+}
+
+.mbl-selecteur-clear {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 2.1rem;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--mbl-muted);
+  cursor: pointer;
+}
+.mbl-selecteur-clear:hover {
+  color: var(--mbl-accent);
+}
+.mbl-selecteur-clear svg {
+  width: 14px;
+  height: 14px;
+}
+
+.mbl-selecteur-reset {
+  display: inline-flex;
+  align-items: center;
+  height: 38px;
+  margin-left: 0.6rem;
+  padding: 0 0.3rem;
+  color: var(--mbl-muted);
+  font-size: 0.85rem;
+  font-weight: 550;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.mbl-selecteur-reset .action-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.mbl-selecteur-reset svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}
+.mbl-selecteur-reset:hover {
+  color: var(--mbl-accent);
+  text-decoration: none;
+}
+
+.mbl-suggestions {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  background: #fff;
+  border: 1px solid #e7ded2;
+  border-radius: 10px;
+  box-shadow: 0 10px 24px rgba(60, 45, 30, 0.10);
+  z-index: 50;
+  overflow: hidden;
+}
+
+.mbl-suggestion-item {
+  display: block;
+  padding: 0.55rem 0.8rem;
+  color: var(--mbl-ink);
+  text-decoration: none;
+  font-size: 0.88rem;
+}
+.mbl-suggestion-item:hover,
+.mbl-suggestion-item:focus {
+  background: var(--mbl-accent-soft);
+  color: var(--mbl-accent);
+  text-decoration: none;
+  outline: none;
+}
+
+.mbl-suggestions--vide {
+  padding: 0.6rem 0.8rem;
+  font-size: 0.84rem;
+  color: var(--mbl-muted);
+}
+
+.mbl-suggestion-strate {
+  margin-left: 0.45rem;
+  padding: 0.05rem 0.4rem;
+  border-radius: 999px;
+  background: #f4ece0;
+  color: var(--mbl-muted);
+  font-size: 0.74rem;
+}
+
+@media (max-width: 640px) {
+  .mbl-selecteur {
+    max-width: none;
+    flex-wrap: wrap;
+  }
+  .mbl-selecteur-recherche {
+    flex: 1 1 100%;
+  }
+  .mbl-selecteur-recherche input {
+    border-radius: 10px;
+  }
+  .mbl-selecteur-reset {
+    flex: 1 1 100%;
+    justify-content: center;
+    margin-left: 0;
+    margin-top: 0.5rem;
+  }
+}
+
+/* Lien texte vers une autre page (« Voir la table de correspondance »),
+   avec bulle noire (.ve-bulle) au survol */
+.mbl-liens-texte {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.2rem 0.9rem;
+}
+.mbl-lien-texte {
+  all: unset;
+  position: relative;
+  cursor: pointer;
+  font-size: 0.82rem;
+  font-weight: 400;
+  font-style: italic;
+  color: var(--mbl-accent);
+  white-space: nowrap;
+}
+.mbl-lien-texte:hover,
+.mbl-lien-texte:focus-visible {
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+/* La bulle garde son style propre (ni italique ni gras) et passe à la
+   ligne si besoin (le lien, lui, reste sur une ligne) */
+.mbl-lien-texte .ve-bulle {
+  font-style: normal;
+  font-weight: 400;
+  white-space: normal;
+  width: 250px;
+  max-width: 250px;
+  text-decoration: none;
+}
+.mbl-lien-texte .ve-bulle {
+  top: 1.6rem;
+  right: 0;
+  z-index: 20;
+}
+.mbl-lien-texte:hover .ve-bulle,
+.mbl-lien-texte:focus-visible .ve-bulle {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Smartphone : les boutons d'accueil se réduisent à leur icône (libellé au
+   survol et pour les lecteurs d'écran) pour que la barre tienne sur une ligne */
+@media (max-width: 640px) {
+  .mbl-topbar-btn .mbl-topbar-libelle {
+    display: none;
+  }
+  .mbl-topbar-btn {
+    padding-left: 0;
+    padding-right: 0;
+    width: 38px;
+    height: 38px;
+    justify-content: center;
+  }
+}
+
+/* Barre de contexte (R/barre_contexte.R) ---------------------------------- */
+/* Mention de strate (« · strate : > 100 000 hab. (42 communes) ») d'un seul
+   tenant : elle passe à la ligne entière plutôt que coupée après « strate : » */
+.mbl-strate {
+  white-space: nowrap;
+}
+.mbl-contexte {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.6rem 1rem;
+}
+.mbl-contexte-titre {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.mbl-contexte-actions {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+/* Exercice affiché : seule touche de couleur de l'en-tête */
+.mbl-pastille-annee {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.1rem;
+  margin-left: 0.7rem;
+  padding: 0.1rem 0.2rem;
+  border-radius: 999px;
+  background: var(--mbl-accent-soft);
+  color: var(--mbl-accent);
+  font-size: 1rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+/* Nom, rubrique et pastille centrés sur une même ligne (qui passe à la
+   ligne proprement sur écran étroit), à la hauteur des boutons de droite */
+.mbl-contexte-titre > .ve-nom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  row-gap: 0.35rem;
+  min-height: 34px;
+}
+.mbl-contexte-titre > .ve-nom .ve-rubrique-sep {
+  margin: 0 0.45rem;
+}
+.mbl-pastille-annee > svg {
+  width: 16px;
+  height: 16px;
+  margin: 0 0.15rem 0 0.2rem;
+}
+.mbl-pastille-choix {
+  appearance: none;
+  -webkit-appearance: none;
+  border: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  padding: 0.15rem 0.2rem;
+  cursor: pointer;
+  border-radius: 6px;
+}
+.mbl-pastille-choix:hover,
+.mbl-pastille-choix:focus-visible {
+  background: rgba(255, 255, 255, 0.7);
+  outline: none;
+}
+.mbl-pastille-nav {
+  all: unset;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 1.05rem;
+  line-height: 1;
+}
+.mbl-pastille-nav:hover,
+.mbl-pastille-nav:focus-visible {
+  background: #fff;
+}
+.mbl-pastille-nav[disabled] {
+  opacity: 0.3;
+  cursor: default;
+  background: none;
+}
+
+/* Menu « Affichage » */
+.mbl-affichage {
+  position: relative;
+}
+.mbl-affichage-bouton,
+.mbl-export {
+  all: unset;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  height: 34px;
+  padding: 0 0.75rem;
+  border: 1px solid var(--ve-trait);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--mbl-ink);
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.mbl-affichage-bouton::-webkit-details-marker {
+  display: none;
+}
+.mbl-affichage-bouton svg,
+.mbl-export svg {
+  width: 16px;
+  height: 16px;
+}
+.mbl-export {
+  width: 34px;
+  padding: 0;
+  justify-content: center;
+}
+.mbl-affichage-bouton:hover,
+.mbl-affichage[open] > .mbl-affichage-bouton,
+.mbl-export:hover {
+  border-color: var(--mbl-accent);
+  color: var(--mbl-accent);
+}
+.mbl-affichage-actifs {
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  box-sizing: border-box;
+  border-radius: 9px;
+  background: var(--mbl-accent);
+  color: #fff;
+  font-size: 0.7rem;
+  line-height: 18px;
+  text-align: center;
+}
+.mbl-affichage-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 30;
+  min-width: 260px;
+  padding: 0.6rem 0.75rem;
+  background: #fff;
+  border: 1px solid var(--ve-trait);
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(43, 36, 32, 0.12);
+  display: grid;
+  gap: 0.55rem;
+}
+/* La case reste à droite de son libellé (qui passe à la ligne si besoin) ;
+   seuls les boutons d'unités peuvent passer sous le libellé */
+.mbl-affichage-ligne > span:first-child {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.mbl-affichage-ligne:has(.mbl-segments) {
+  flex-wrap: wrap;
+}
+.mbl-affichage-ligne {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.35rem 1rem;
+  font-size: 0.84rem;
+  color: var(--mbl-ink);
+}
+.mbl-affichage-menu {
+  max-width: calc(100vw - 2rem);
+  box-sizing: border-box;
+}
+.mbl-case {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--mbl-accent);
+  cursor: pointer;
+}
+.mbl-pastille-periode {
+  padding: 0.05rem;
+}
+/* Pastille de période (grand écran) : panneau déroulant aux mêmes choix
+   que le panneau mobile (pastille_periode(), R/barre_contexte.R) */
+.mbl-periode {
+  position: relative;
+}
+.mbl-periode-bouton {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.15rem 0.35rem 0.15rem 0.2rem;
+  border-radius: 999px;
+  cursor: pointer;
+  list-style: none;
+  font-variant-numeric: tabular-nums;
+}
+.mbl-periode-bouton::-webkit-details-marker { display: none; }
+.mbl-periode-bouton svg { width: 16px; height: 16px; margin-left: 0.2rem; }
+.mbl-periode-bouton:hover,
+.mbl-periode-bouton:focus-visible { background: rgba(255, 255, 255, 0.55); outline: none; }
+.mbl-periode-chevron { font-size: 0.75rem; opacity: 0.75; }
+.mbl-periode[open] .mbl-periode-chevron { transform: rotate(180deg); }
+.mbl-periode-panneau {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 25;
+  width: 290px;
+  box-sizing: border-box;
+  padding: 0.75rem 0.85rem 0.85rem;
+  background: #fff;
+  border: 1px solid var(--ve-trait);
+  border-radius: 14px;
+  box-shadow: 0 10px 28px rgba(43, 36, 32, 0.16);
+  color: var(--mbl-ink);
+  font-size: 0.9rem;
+  font-weight: 400;
+  white-space: normal;
+  text-align: left;
+  animation: mbl-periode-ouvre 0.12s ease-out;
+}
+@keyframes mbl-periode-ouvre {
+  from { transform: translateY(-4px); opacity: 0.5; }
+  to { transform: none; opacity: 1; }
+}
+.mbl-periode-panneau .mbl-feuille-titre {
+  margin: 0 0 0.55rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--mbl-muted);
+}
+.mbl-periode-panneau .mbl-feuille-raccourcis {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+.mbl-periode-panneau .mbl-feuille-raccourcis button {
+  min-height: 36px;
+  padding: 0 0.8rem;
+  border: 1px solid #e7ded2;
+  border-radius: 10px;
+  background: #fff;
+  color: var(--mbl-ink);
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+.mbl-periode-panneau .mbl-feuille-raccourcis button:hover { border-color: var(--mbl-accent); color: var(--mbl-accent); }
+.mbl-periode-panneau .mbl-feuille-raccourcis button.actif {
+  background: var(--mbl-accent);
+  border-color: var(--mbl-accent);
+  color: #fff;
+}
+.mbl-periode-panneau .mbl-feuille-bornes {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+  padding-top: 0.7rem;
+  border-top: 1px solid #f0e9df;
+}
+.mbl-periode-panneau .mbl-feuille-borne {
+  flex: 1 1 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  margin: 0;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--mbl-muted);
+}
+.mbl-periode-panneau .mbl-feuille-borne select {
+  min-height: 34px;
+  padding: 0 0.55rem;
+  border: 1px solid #e7ded2;
+  border-radius: 10px;
+  background: #fff;
+  color: var(--mbl-ink);
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.mbl-periode-panneau .mbl-pastille-fleche { padding-bottom: 0.45rem; color: var(--mbl-muted); }
+.mbl-pastille-fleche {
+  margin: 0 0.1rem;
+  font-weight: 400;
+}
+/* Smartphone : boutons en icônes, en haut à droite ; le titre passe à la
+   ligne à côté et la pastille se place sous le nom */
+@media (max-width: 640px) {
+  .mbl-body .mbl-contexte {
+    flex-wrap: nowrap;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+  .mbl-affichage-libelle {
+    display: none;
+  }
+  /* Menu « Affichage » : sur toute la largeur de l'en-tête, sous lui (le
+     bouton n'est pas au bord de l'écran, un menu aligné sur lui déborderait) */
+  .mbl-body .mbl-contexte {
+    position: relative;
+  }
+  .mbl-affichage {
+    position: static;
+  }
+  .mbl-affichage-menu,
+  .mbl-affichage-menu:has(.rd-segments) {
+    left: 0;
+    right: 0;
+    top: calc(100% + 4px);
+    min-width: 0;
+    max-width: none;
+  }
+  .mbl-affichage-bouton {
+    min-width: 34px;
+    padding: 0 0.45rem;
+    justify-content: center;
+    gap: 0.25rem;
+  }
+}
+@media print {
+  .mbl-contexte-actions,
+  .mbl-pastille-nav {
+    display: none !important;
+  }
+}
+
+/* Smartphone : sélecteur d'exercice / de période flottant (feuille_mobile(),
+   R/barre_contexte.R) et en-tête réduit au défilement (www/mode.js) ------ */
+.mbl-feuille,
+.mbl-topbar-compact {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  /* La pastille de l'en-tête cède la place à la pastille flottante */
+  .mbl-body .mbl-contexte-titre .mbl-pastille-annee {
+    display: none;
+  }
+  .mbl-feuille {
+    display: block;
+  }
+  .mbl-flottant {
+    position: fixed;
+    left: 50%;
+    bottom: calc(1rem + env(safe-area-inset-bottom));
+    transform: translateX(-50%);
+    z-index: 30;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.7rem 1.15rem;
+    border-radius: 999px;
+    background: var(--mbl-ink, #2b2620);
+    color: #fff;
+    font-size: 1rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+    cursor: pointer;
+    list-style: none;
+  }
+  .mbl-flottant::-webkit-details-marker {
+    display: none;
+  }
+  .mbl-flottant svg {
+    width: 17px;
+    height: 17px;
+  }
+  .mbl-flottant-chevron {
+    font-size: 0.8rem;
+    opacity: 0.75;
+  }
+  .mbl-feuille[open] .mbl-flottant {
+    visibility: hidden;
+  }
+  .mbl-feuille-fond {
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    background: rgba(20, 16, 12, 0.35);
+  }
+  .mbl-feuille-panneau {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 41;
+    max-height: 75vh;
+    overflow-y: auto;
+    padding: 0.5rem 1rem calc(1.2rem + env(safe-area-inset-bottom));
+    background: #fff;
+    border-radius: 18px 18px 0 0;
+    box-shadow: 0 -8px 30px rgba(0, 0, 0, 0.18);
+    animation: mbl-feuille-monte 0.18s ease-out;
+  }
+  @keyframes mbl-feuille-monte {
+    from { transform: translateY(40%); opacity: 0.4; }
+    to { transform: none; opacity: 1; }
+  }
+  .mbl-feuille-poignee {
+    width: 40px;
+    height: 4px;
+    margin: 0.2rem auto 0.7rem;
+    border-radius: 2px;
+    background: #ddd3c6;
+  }
+  .mbl-feuille-titre {
+    margin: 0 0 0.7rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--mbl-muted);
+  }
+  .mbl-feuille-annees {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.5rem;
+  }
+  .mbl-feuille-annees button,
+  .mbl-feuille-raccourcis button {
+    min-height: 48px;
+    border: 1px solid #e7ded2;
+    border-radius: 12px;
+    background: #fff;
+    color: var(--mbl-ink);
+    font-size: 1rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+  .mbl-feuille-annees button.actif,
+  .mbl-feuille-raccourcis button.actif {
+    background: var(--mbl-accent);
+    border-color: var(--mbl-accent);
+    color: #fff;
+  }
+  .mbl-feuille-raccourcis {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  .mbl-feuille-raccourcis button {
+    text-align: left;
+    padding: 0 1rem;
+  }
+  .mbl-feuille-bornes {
+    display: flex;
+    align-items: flex-end;
+    gap: 0.6rem;
+    margin-top: 1rem;
+  }
+  .mbl-feuille-borne {
+    flex: 1 1 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    margin: 0;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--mbl-muted);
+  }
+  .mbl-feuille-borne select {
+    min-height: 48px;
+    padding: 0 0.7rem;
+    border: 1px solid #e7ded2;
+    border-radius: 12px;
+    background: #fff;
+    color: var(--mbl-ink);
+    font-size: 1rem;
+    font-weight: 600;
+  }
+  .mbl-feuille-bornes .mbl-pastille-fleche {
+    padding-bottom: 0.8rem;
+  }
+  /* Place pour la pastille flottante en bas de page */
+  .mbl-body {
+    padding-bottom: 5rem;
+  }
+
+  /* En-tête réduit : menu + titre d'une ligne */
+  .mbl-compact .mbl-selecteur-bar,
+  .mbl-compact .mbl-historique,
+  .mbl-compact .mbl-topbar-divider,
+  .mbl-compact .mbl-topbar-btn {
+    display: none;
+  }
+  .mbl-compact .mbl-topbar {
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
+  }
+  .mbl-compact .mbl-topbar-left {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+  .mbl-compact .mbl-topbar-compact {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    flex: 1 1 auto;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--mbl-ink);
+    font-size: 0.95rem;
+    font-weight: 700;
+    text-align: left;
+    white-space: nowrap;
+  }
+  .mbl-compact-titre {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .mbl-compact-annee {
+    flex: 0 0 auto;
+    margin-left: auto;
+    padding: 0.1rem 0.55rem;
+    border-radius: 999px;
+    background: var(--mbl-accent-soft);
+    color: var(--mbl-accent);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@media print {
+  .mbl-feuille {
+    display: none !important;
+  }
+}
+
+/* ── Chargement ─────────────────────────────────────────────────────────
+   Notifications de progression Shiny masquées : leur message est repris
+   par la pastille .mbl-chargement (www/mode.js). Les autres notifications
+   (erreurs) restent visibles. */
+#shiny-notification-panel .shiny-notification:has(.shiny-progress-notification) {
+  display: none;
+}
+
+/* Sorties en cours de calcul : Shiny les estompe à 30 % dès le premier
+   instant. Ici, rien pour la barre de sélection ; pour les rubriques, un
+   voile léger, après un court délai (pas de clignotement) */
+.recalculating {
+  opacity: 1;
+}
+[id$="-contenu"].recalculating {
+  opacity: 0.55;
+  filter: saturate(0.7);
+  pointer-events: none;
+  transition: opacity 0.35s ease 0.3s, filter 0.35s ease 0.3s;
+}
+.mbl-suggestions--fermee {
+  display: none;
+}
+
+.mbl-chargement {
+  position: fixed;
+  z-index: 2000;
+  /* Position verticale : sous la barre de recherche (www/mode.js) */
+  top: 12px;
+  left: 50%;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+  max-width: min(440px, calc(100vw - 32px));
+  padding: 0.65rem 1rem 0.7rem 0.8rem;
+  border: 1px solid #eadfd2;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 10px 30px rgba(43, 36, 32, 0.12), 0 1px 3px rgba(43, 36, 32, 0.08);
+  backdrop-filter: blur(6px);
+  color: var(--mbl-ink, #2b2420);
+  font-size: 0.85rem;
+  opacity: 0;
+  transform: translate(-50%, -12px);
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.3s cubic-bezier(0.22, 0.8, 0.24, 1);
+}
+.mbl-chargement--visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+.mbl-chargement-roue {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin-top: 1px;
+  border-radius: 50%;
+  border: 2px solid #f0e3d6;
+  border-top-color: #b5542d;
+  animation: mbl-roue 0.9s linear infinite;
+}
+.mbl-chargement-corps {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  min-width: 0;
+}
+.mbl-chargement-ligne {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.4rem;
+  line-height: 1.3;
+}
+.mbl-chargement-texte {
+  font-weight: 600;
+}
+.mbl-chargement-detail {
+  color: #8c7d6e;
+}
+.mbl-chargement-detail:not(:empty)::before {
+  content: "· ";
+}
+.mbl-chargement-barre {
+  position: relative;
+  display: block;
+  width: 220px;
+  max-width: 100%;
+  height: 3px;
+  overflow: hidden;
+  border-radius: 3px;
+  background: #f3ece2;
+}
+.mbl-chargement-barre span {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 40%;
+  border-radius: 3px;
+  background: linear-gradient(90deg, rgba(181, 84, 45, 0), #b5542d, rgba(181, 84, 45, 0));
+  animation: mbl-glisse 1.3s ease-in-out infinite;
+}
+.mbl-chargement-aide {
+  display: none;
+  max-width: 340px;
+  font-size: 0.76rem;
+  line-height: 1.35;
+  color: #8c7d6e;
+}
+.mbl-chargement--long .mbl-chargement-aide {
+  display: block;
+  animation: mbl-apparait 0.4s ease both;
+}
+@keyframes mbl-roue {
+  to { transform: rotate(360deg); }
+}
+@keyframes mbl-glisse {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(250%); }
+}
+@keyframes mbl-apparait {
+  from { opacity: 0; transform: translateY(-3px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mbl-chargement-roue,
+  .mbl-chargement-barre span {
+    animation-duration: 3s;
+  }
+  [id$="-contenu"].recalculating {
+    transition: none;
+  }
+}
+
+/* Accueil « recherche d'abord » (mode citoyen sans collectivité choisie) :
+   grande question, barre de recherche agrandie et centrée, exemples. */
+.mbl-recherche-hero {
+  text-align: center;
+  padding: 7vh 1.5rem 1.2rem;
+}
+.mbl-recherche-hero h1 {
+  margin: 0 0 0.5rem;
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--mbl-ink);
+}
+.mbl-recherche-hero p {
+  margin: 0;
+  color: var(--mbl-muted);
+  font-size: 1.02rem;
+}
+.mbl-topbar-wrap:has(.mbl-recherche-hero:not([style*="none"])) {
+  position: static;
+  background: transparent;
+  backdrop-filter: none;
+  border-bottom: none;
+}
+.mbl-topbar-wrap:has(.mbl-recherche-hero:not([style*="none"])) .mbl-selecteur-bar {
+  padding-bottom: 0;
+}
+.mbl-topbar-wrap:has(.mbl-recherche-hero:not([style*="none"])) .mbl-selecteur {
+  max-width: 680px;
+  margin: 0 auto;
+}
+.mbl-topbar-wrap:has(.mbl-recherche-hero:not([style*="none"])) .mbl-selecteur-recherche input,
+.mbl-topbar-wrap:has(.mbl-recherche-hero:not([style*="none"])) .mbl-selecteur-icon,
+.mbl-topbar-wrap:has(.mbl-recherche-hero:not([style*="none"])) .mbl-selecteur-clear,
+.mbl-topbar-wrap:has(.mbl-recherche-hero:not([style*="none"])) .mbl-selecteur-reset {
+  height: 54px;
+}
+.mbl-topbar-wrap:has(.mbl-recherche-hero:not([style*="none"])) .mbl-selecteur-recherche input {
+  font-size: 1.05rem;
+  padding-left: 2.6rem;
+  box-shadow: 0 6px 18px rgba(60, 45, 30, 0.08);
+}
+.mbl-topbar-wrap:has(.mbl-recherche-hero:not([style*="none"])) .mbl-selecteur-icon svg {
+  width: 20px;
+  height: 20px;
+}
+.mbl-exemples {
+  text-align: center;
+  margin-top: -1.2rem;
+}
+.mbl-exemples-titre {
+  color: var(--mbl-muted);
+  font-size: 0.85rem;
+  margin-bottom: 0.6rem;
+}
+.mbl-exemples-liste {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+}
+.mbl-exemple {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.4rem;
+  padding: 0.45rem 0.9rem;
+  border: 1px solid #e7ded2;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--mbl-ink);
+  text-decoration: none;
+  font-size: 0.92rem;
+  cursor: pointer;
+}
+.mbl-exemple:hover,
+.mbl-exemple:focus {
+  border-color: var(--mbl-accent);
+  color: var(--mbl-ink);
+  text-decoration: none;
+}
+.mbl-exemple-nom {
+  font-weight: 600;
+}
+.mbl-exemple-type {
+  color: var(--mbl-muted);
+  font-size: 0.8rem;
+}
+@media (max-width: 640px) {
+  .mbl-recherche-hero h1 {
+    font-size: 1.5rem;
+  }
+}
+.mbl-topbar-wrap:has(.mbl-recherche-hero:not([style*="none"])) .mbl-selecteur-reset {
+  display: none;
+}
+
+/* Encadré « En bref » en tête de rubrique */
+.mbl-en-bref {
+  margin: 0 0 1.2rem;
+  padding: 0.9rem 1.1rem;
+  border-left: 4px solid var(--mbl-accent);
+  border-radius: 0 12px 12px 0;
+  background: var(--mbl-accent-soft);
+  color: var(--mbl-ink);
+}
+.mbl-en-bref-titre {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--mbl-accent);
+}
+.mbl-en-bref-texte {
+  margin: 0;
+  font-size: 0.98rem;
+  line-height: 1.5;
+}
+
+/* Mention de la strate : passe à la ligne sur petit écran */
+@media (max-width: 700px) {
+  .mbl-strate { white-space: normal; }
+}
+
+/* Nouveau tirage des exemples de l'accueil citoyen */
+.mbl-exemples-autres {
+  align-items: center;
+  padding: 0.45rem 0.6rem;
+  color: var(--mbl-muted);
+}
+.mbl-exemples-autres svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+/* « Les collectivités autour de moi » (accueil citoyen) */
+.mbl-autour {
+  margin-top: 1.1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+}
+.mbl-autour-bouton {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.8rem;
+  border: 1px dashed #d8ccbc;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--mbl-muted);
+  font: inherit;
+  font-size: 0.88rem;
+  cursor: pointer;
+}
+.mbl-autour-bouton:hover,
+.mbl-autour-bouton:focus-visible {
+  border-color: var(--mbl-accent);
+  color: var(--mbl-ink);
+}
+.mbl-autour-bouton svg {
+  width: 1rem;
+  height: 1rem;
+}
+.mbl-autour-bouton.en-cours {
+  opacity: 0.6;
+  cursor: progress;
+}
+.mbl-autour-message {
+  color: var(--mbl-muted);
+  font-size: 0.85rem;
+}
+
+/* Rubrique sans objet pour la collectivité choisie (ex. Intercommunalité
+   pour une région) : lien et tuile grisés, inactifs (R/mod_mode.R) */
+.mbl-navlink.mbl-sans-objet,
+.tile-card.mbl-sans-objet {
+  opacity: 0.4;
+  pointer-events: none;
+  cursor: default;
+}
+/* Écran étroit : la rubrique passe sous le nom, sans point orphelin */
+@media (max-width: 520px) {
+  .mbl-contexte-titre > .ve-nom .ve-rubrique-sep { display: none; }
+  .mbl-contexte-titre > .ve-nom .ve-rubrique { flex-basis: 100%; }
+}
+
+/* Safari sur iPhone et iPad agrandit toute la page quand on touche un champ
+   dont le texte fait moins de 16 px (-webkit-touch-callout n'existe que là) */
+@supports (-webkit-touch-callout: none) {
+  .mbl-selecteur-recherche input,
+  .cmp-recherche-champ,
+  select { font-size: 16px !important; }
+}

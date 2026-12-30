@@ -1,0 +1,19 @@
+# Fichiers exclus du déploiement (rsconnect::deployApp, shinyapps.io)
+# Noms exacts, sans motifs : chaque dossier a son propre .rscignore
+# (data-raw/, cache/). Le cache est envoyé, préremplir avec
+# data-raw/09_prechauffer_cache.R
+.claude
+.Rhistory
+.Rproj.user
+a_relire
+a_reprendre
+exports
+revue
+tests
+dev.R
+IDEES.md
+Mon budget local.Rproj
+deployer.R
+DEPLOIEMENT.md
+publier_code.sh
+LICENSE

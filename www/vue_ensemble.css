@@ -1,0 +1,947 @@
+/* Rubrique « Vue d'ensemble » (mode citoyen) : cartes de chiffres clés,
+   cliquables vers les rubriques détaillées ; mise en page imprimable.
+   Toutes les rubriques restent montées (masquées) : les règles qui
+   touchent .mbl-body ne s'appliquent que si le panneau de la vue
+   d'ensemble est affiché. */
+
+/* Couleurs des tuiles (liseré, textes discrets, niveaux), partagées par
+   toutes les rubriques qui reprennent les cartes ve-carte : définies sur la
+   racine, pas seulement dans la vue d'ensemble. */
+:root {
+  --ve-bon: #5a6e3a;
+  --ve-vigilance: #a0702a;
+  --ve-alerte: #c9493b;
+  --ve-trait: #e7ded2;
+  --ve-discret: #8c7d6e;
+}
+.ve {
+  color: var(--mbl-ink);
+}
+.mbl-body:has(> .shiny-panel-conditional:not([style*="none"]) > .ve) {
+  max-width: 1360px;
+  padding-top: 1rem;
+  padding-bottom: 1.25rem;
+}
+
+.ve-entete {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.6rem;
+}
+/* Titre de la rubrique, sur la ligne du nom de la collectivité */
+.ve-rubrique {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--mbl-accent);
+}
+.ve-rubrique-sep {
+  margin: 0 0.45rem;
+  color: var(--ve-discret);
+  font-weight: 400;
+}
+.ve-nom {
+  font-size: 1.35rem;
+  margin: 0;
+}
+.ve-entete-droite {
+  text-align: right;
+}
+.ve-actions {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: flex-end;
+  align-items: center;
+}
+.ve-annee {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--ve-trait);
+  border-radius: 10px;
+  background: #fff;
+  overflow: hidden;
+}
+.ve-annee button {
+  all: unset;
+  cursor: pointer;
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+}
+.ve-annee button:hover {
+  background: var(--mbl-accent-soft);
+  color: var(--mbl-accent);
+}
+.ve-annee button[disabled] {
+  opacity: 0.25;
+  cursor: default;
+  background: none;
+}
+.ve-annee-choix {
+  appearance: none;
+  -webkit-appearance: none;
+  border: none;
+  border-left: 1px solid var(--ve-trait);
+  border-right: 1px solid var(--ve-trait);
+  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%236b5d52' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 0.6rem center;
+  height: 34px;
+  padding: 0 1.8rem 0 0.8rem;
+  font: inherit;
+  font-weight: 600;
+  color: inherit;
+  cursor: pointer;
+}
+.ve-annee-choix:hover,
+.ve-annee-choix:focus {
+  background-color: var(--mbl-accent-soft);
+  outline: none;
+}
+.ve-annee span {
+  padding: 0 0.7rem;
+  min-width: 110px;
+  text-align: center;
+  font-weight: 600;
+  line-height: 34px;
+  border-left: 1px solid var(--ve-trait);
+  border-right: 1px solid var(--ve-trait);
+}
+.ve-unite {
+  appearance: none;
+  -webkit-appearance: none;
+  height: 34px;
+  padding: 0 1.8rem 0 0.8rem;
+  border: 1px solid var(--ve-trait);
+  border-radius: 10px;
+  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%236b5d52' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 0.6rem center;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: inherit;
+  cursor: pointer;
+}
+.ve-unite:hover,
+.ve-unite:focus {
+  background-color: var(--mbl-accent-soft);
+  border-color: var(--mbl-accent);
+  outline: none;
+}
+.ve-pdf {
+  all: unset;
+  cursor: pointer;
+  height: 34px;
+  padding: 0 0.8rem;
+  border: 1px solid var(--ve-trait);
+  border-radius: 10px;
+  background: #fff;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.ve-pdf:hover {
+  background: var(--mbl-accent-soft);
+  border-color: var(--mbl-accent);
+  color: var(--mbl-accent);
+}
+.ve-imprime {
+  display: none;
+}
+.ve-source-entete {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--mbl-accent);
+  margin: 0.1rem 0 0;
+}
+
+/* Grille unique : 4 colonnes sur grand écran, 2 sur écran moyen, 1 sur
+   téléphone ; les domaines d'investissement occupent 2 colonnes. */
+.ve-tableau {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+.ve-carte--large {
+  grid-column: span 2;
+}
+
+.ve-carte {
+  position: relative;
+  min-width: 0;
+  background: #fff;
+  border: 1px solid var(--ve-trait);
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  padding: 0.7rem 0.9rem 0.75rem;
+  cursor: pointer;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+.ve-carte:hover,
+.ve-carte:focus {
+  border-color: var(--mbl-accent);
+  transform: translateY(-2px);
+  outline: none;
+}
+/* Lien vers la rubrique : court texte en bas de tuile (doublon de la
+   bulle de la flèche), qui apparaît au survol de la tuile. Masqué visuellement sur les
+   écrans peu hauts, où la place manque : la flèche et sa bulle restent. */
+.ve-lien {
+  margin-top: auto;
+  padding-top: 0.3rem;
+  font-size: 0.72rem;
+  font-weight: 400;
+  color: var(--ve-discret);
+  opacity: 0;              /* visible au survol de la tuile seulement */
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: opacity 0.15s ease;
+}
+.ve-carte:hover .ve-lien,
+.ve-carte:focus .ve-lien {
+  opacity: 1;
+}
+@media (min-width: 821px) and (max-height: 820px) {
+  .ve-lien {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+}
+.ve-carte-actions {
+  position: absolute;
+  top: 0.55rem;
+  right: 0.6rem;
+  display: flex;
+  gap: 0.3rem;
+  z-index: 2;
+}
+.ve-aller {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 1px solid var(--ve-trait);
+  color: var(--ve-discret);
+  font-size: 0.72rem;
+  line-height: 16px;
+  text-align: center;
+  background: #fff;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+.ve-aller {
+  position: relative;
+  cursor: pointer;
+}
+.ve-aller:hover .ve-bulle {
+  opacity: 1;
+  visibility: visible;
+}
+.ve-bulle.ve-bulle--courte {
+  width: max-content;
+  max-width: 240px;
+}
+.ve-carte:hover .ve-aller,
+.ve-carte:focus .ve-aller {
+  background: var(--mbl-accent);
+  border-color: var(--mbl-accent);
+  color: #fff;
+}
+/* Bloc complémentaire calé en bas de la carte */
+.ve-carte-bas {
+  margin-top: auto;
+  padding-top: 0.35rem;
+}
+
+.ve-question {
+  font-size: 0.8rem;
+  color: var(--mbl-muted);
+  margin: 0;
+  line-height: 1.35;
+}
+.ve-chiffre {
+  font-size: 1.35rem;
+  font-weight: 600;
+  margin: 0.15rem 0 0;
+  letter-spacing: -0.01em;
+}
+.ve-sous-titre {
+  font-size: 0.74rem;
+  color: var(--ve-discret);
+  margin: 0.1rem 0 0;
+  line-height: 1.35;
+}
+.ve-niveau {
+  font-size: 0.95rem;
+}
+.ve-niveau--bon { color: var(--ve-bon); }
+.ve-niveau--vigilance { color: var(--ve-vigilance); }
+.ve-niveau--alerte { color: var(--ve-alerte); }
+.ve-indisponible {
+  font-size: 1rem;
+  color: var(--ve-discret);
+}
+
+.ve-courbe {
+  position: relative;
+  height: 20px;
+  margin: 0.3rem 4px 0;
+}
+.ve-courbe svg {
+  display: block;
+  width: 100%;
+  height: 22px;
+  overflow: visible;
+}
+.ve-courbe polyline {
+  fill: none;
+  stroke: var(--mbl-accent);
+  stroke-width: 1.6;
+  stroke-opacity: 0.55;
+  vector-effect: non-scaling-stroke;
+}
+.ve-courbe-point {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  margin: -3.5px 0 0 -3.5px;
+  border-radius: 50%;
+  background: var(--mbl-accent);
+}
+
+.ve-jauge {
+  position: relative;
+  height: 6px;
+  border-radius: 3px;
+  margin: 0.55rem 0.6rem 0.2rem;
+}
+.ve-jauge--taux {
+  background: linear-gradient(90deg, #c9493b 0 33%, #d9a441 33% 50%, #7d9a5a 50% 100%);
+}
+.ve-jauge--dette {
+  background: linear-gradient(90deg, #7d9a5a 0 50%, #d9a441 50% 67%, #c9493b 67% 100%);
+}
+.ve-repere {
+  position: absolute;
+  top: -4px;
+  width: 3px;
+  height: 14px;
+  margin-left: -1px;
+  background: var(--mbl-ink);
+  border-radius: 2px;
+}
+.ve-graduations {
+  position: relative;
+  height: 0.9rem;
+  margin: 0 0.6rem;
+  font-size: 0.66rem;
+  color: var(--ve-discret);
+}
+.ve-graduations span {
+  position: absolute;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+/* Une grille commune aux cinq lignes : libellés, barres et montants
+   s'alignent d'une ligne à l'autre. */
+.ve-fonctions {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) auto;
+  column-gap: 0.6rem;
+  row-gap: 0.3rem;
+  align-items: center;
+  font-size: 0.78rem;
+  margin-top: 0.45rem;
+}
+.ve-fonction {
+  display: contents;
+}
+.ve-fonction-libelle {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ve-fonction-montant {
+  font-size: 0.72rem;
+  color: var(--ve-discret);
+  white-space: nowrap;
+  text-align: right;
+}
+.ve-fonction-barre {
+  height: 6px;
+  border-radius: 3px;
+  background: var(--mbl-accent-soft);
+}
+.ve-fonction-barre span {
+  display: block;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--mbl-accent);
+}
+
+/* Note de sources : affichée en entier, en gris lisible */
+.ve-source {
+  font-size: 0.72rem;
+  line-height: 1.4;
+  color: var(--mbl-muted);
+  margin: 0.4rem 0 0;
+}
+
+@media (max-width: 980px) {
+  .ve-tableau {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 820px) {
+  .ve-tableau {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ve-carte--large {
+    grid-column: auto;
+  }
+  .ve-entete-droite {
+    text-align: left;
+  }
+  .ve-actions {
+    justify-content: flex-start;
+  }
+}
+
+/* Impression (« Exporter en PDF ») : la page seule, sans commandes. */
+@media print {
+  @page { size: A4 landscape; margin: 10mm; }
+  .mbl-topbar-wrap,
+  .mbl-sidebar,
+  .mbl-backdrop,
+  .ve-actions,
+  .ve-lien {
+    display: none !important;
+  }
+  .mbl-page,
+  body {
+    background: #fff !important;
+  }
+  .mbl-body:has(> .shiny-panel-conditional:not([style*="none"]) > .ve) {
+    max-width: none;
+    padding: 0;
+  }
+  .ve-imprime {
+    display: block;
+    font-weight: 600;
+    margin: 0;
+  }
+  .ve-carte {
+    padding-bottom: 0.8rem;
+    break-inside: avoid;
+    transform: none !important;
+  }
+  .ve-chiffre {
+    font-size: 1.25rem;
+  }
+}
+
+/* Moyennes de strate */
+.ve-strate {
+  font-size: 0.72rem;
+  color: var(--mbl-accent);
+  margin: 0.15rem 0 0;
+}
+.ve-repere-strate {
+  position: absolute;
+  top: -3px;
+  width: 0;
+  height: 0;
+  margin-left: -5px;
+  border: 5px solid transparent;
+  border-top: 6px solid var(--mbl-muted);
+  transform: translateY(-6px);
+}
+
+/* Explications au survol */
+.ve-aide {
+  position: relative;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 1px solid var(--ve-trait);
+  color: var(--ve-discret);
+  font-size: 0.7rem;
+  font-weight: 600;
+  line-height: 16px;
+  text-align: center;
+  cursor: help;
+  background: #fff;
+  z-index: 2;
+}
+.ve-aide:hover,
+.ve-aide:focus {
+  border-color: var(--mbl-accent);
+  color: var(--mbl-accent);
+  outline: none;
+}
+.ve-bulle {
+  position: absolute;
+  top: 24px;
+  right: -4px;
+  width: 260px;
+  padding: 0.6rem 0.7rem;
+  border-radius: 10px;
+  background: var(--mbl-ink);
+  color: #fff;
+  font-size: 0.74rem;
+  font-weight: 400;
+  line-height: 1.45;
+  text-align: left;
+  box-shadow: 0 6px 18px rgba(43, 36, 32, 0.18);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.12s ease;
+  cursor: default;
+}
+.ve-aide:hover .ve-bulle,
+.ve-aide:focus .ve-bulle {
+  opacity: 1;
+  visibility: visible;
+}
+/* Titre de notion (« Recettes de fonctionnement »…) puis explication */
+.ve-titre {
+  font-size: 0.98rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--mbl-ink);
+  margin: 0 0 0.15rem;
+  padding-right: 2.7rem;
+}
+@media print {
+  .ve-carte-actions { display: none !important; }
+}
+
+/* Mise en page compacte sur grand écran : tout tient sans défiler */
+.ve-chiffre-ligne {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.6rem;
+}
+.ve-chiffre-ligne .ve-chiffre {
+  flex: 0 0 auto;
+}
+@media (min-width: 821px) and (max-height: 820px) {
+  .mbl-body:has(> .shiny-panel-conditional:not([style*="none"]) > .ve) {
+    padding-top: 0.6rem;
+    padding-bottom: 0;
+  }
+  .ve-tableau {
+    gap: 0.5rem;
+  }
+}
+@media print {
+  .ve-source { white-space: normal; }
+}
+@media (min-width: 821px) {
+  .ve-entete {
+    flex-wrap: nowrap;
+    align-items: flex-start;
+  }
+  .ve-entete > div:first-child {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+  .ve-entete-droite {
+    flex: 0 0 auto;
+  }
+}
+/* Écrans peu hauts (portables) : textes et marges un cran plus petits */
+@media (min-width: 821px) and (max-height: 800px) {
+  .ve-carte {
+    padding: 0.5rem 0.75rem 0.55rem;
+  }
+  .ve-question {
+    font-size: 0.74rem;
+  }
+  .ve-chiffre {
+    font-size: 1.2rem;
+  }
+  .ve-nom {
+    font-size: 1.2rem;
+  }
+  .ve-source {
+    margin-top: 0.2rem;
+  }
+  .ve-fonctions {
+    row-gap: 0.2rem;
+  }
+}
+
+/* Grands écrans (assez de hauteur) : textes un cran plus grands */
+@media (min-width: 981px) and (min-height: 821px) {
+  .ve-question { font-size: 0.86rem; }
+  .ve-chiffre { font-size: 1.55rem; }
+  .ve-sous-titre { font-size: 0.8rem; }
+  .ve-strate { font-size: 0.8rem; }
+  .ve-graduations { font-size: 0.72rem; height: 1rem; }
+  .ve-fonctions { font-size: 0.86rem; row-gap: 0.45rem; }
+  .ve-fonction-montant { font-size: 0.8rem; }
+  .ve-source { font-size: 0.76rem; }
+}
+
+}
+
+/* Domaines d'investissement : la liste occupe toute la hauteur libre */
+.ve-carte--fonctions .ve-carte-bas {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+}
+.ve-carte--fonctions .ve-fonctions {
+  flex: 1 1 auto;
+  align-content: space-evenly;
+}
+@media (min-width: 981px) and (max-height: 820px) {
+  .ve-carte-bas {
+    padding-top: 0.2rem;
+  }
+}
+@media (min-width: 981px) and (max-height: 820px) {
+  .ve-tableau {
+    gap: 0.4rem;
+  }
+}
+
+/* Grands écrans : mise en page plus aérée */
+@media (min-width: 981px) and (min-height: 821px) {
+  .mbl-body:has(> .shiny-panel-conditional:not([style*="none"]) > .ve) {
+    padding-top: 1.1rem;
+    padding-bottom: 0.4rem;
+  }
+  .ve-entete { margin-bottom: 0.6rem; }
+  .ve-tableau { gap: 0.6rem; }
+  .ve-carte { padding: 0.7rem 0.95rem 0.7rem; }
+  .ve-titre { font-size: 1.04rem; }
+  .ve-chiffre { margin-top: 0.25rem; }
+  .ve-carte-bas { padding-top: 0.35rem; }
+  .ve-source { margin-top: 0.7rem; }
+}
+
+/* Seules les jauges (épargne, dette) se calent en bas de la carte ; la
+   moyenne de strate reste sous le chiffre qu'elle commente. */
+.ve-carte-bas:not(:has(.ve-jauge)) {
+  margin-top: 0;
+  padding-top: 0.1rem;
+}
+@media (min-width: 981px) and (max-height: 820px) {
+  .ve-titre {
+    font-size: 0.9rem;
+    line-height: 1.15;
+    margin-bottom: 0.05rem;
+  }
+  .ve-source {
+    font-size: 0.68rem;
+    line-height: 1.3;
+  }
+}
+@media (min-width: 981px) and (max-height: 820px) {
+  .ve-tableau { gap: 0.35rem; }
+  .ve-entete { margin-bottom: 0.4rem; }
+}
+
+/* Écrans étendus (au moins 1500 × 950) : la grille occupe la hauteur
+   disponible et les tuiles sans jauge (recettes, dépenses, impôts,
+   investissement) centrent leur chiffre dans l'espace libre. Le
+   demi-écran et le mobile ne sont pas concernés. */
+@media (min-width: 1500px) and (min-height: 950px) {
+  .mbl-body:has(> .shiny-panel-conditional:not([style*="none"]) > .ve) {
+    max-width: 1640px;
+    padding-top: 1.6rem;
+  }
+  .ve-tableau {
+    gap: 1rem;
+    grid-template-rows: minmax(0, 1fr) minmax(0, 1fr) auto;
+    align-content: start;
+    min-height: calc(100vh - 19rem);
+  }
+  .ve-carte { padding: 1.05rem 1.25rem 1.1rem; }
+  .ve-nom { font-size: 1.5rem; }
+  .ve-titre { font-size: 1.18rem; }
+  .ve-question { font-size: 0.92rem; }
+  .ve-chiffre { font-size: 1.9rem; }
+  .ve-sous-titre,
+  .ve-strate { font-size: 0.86rem; }
+  .ve-fonctions { font-size: 0.92rem; }
+  .ve-source { font-size: 0.8rem; margin-top: 1rem; }
+
+  .ve-carte:not(:has(.ve-jauge)):not(.ve-carte--large) .ve-strate {
+    margin-top: 0.35rem;
+  }
+}
+
+/* Écart à la moyenne de strate : simple mention grise, flèche discrète,
+   moyenne au survol */
+.ve-pastille {
+  display: inline-block;
+  margin-top: 0.2rem;
+  color: var(--ve-discret);
+  font-size: 0.72rem;
+  font-weight: 400;
+  line-height: 1.4;
+  cursor: help;
+}
+.ve-pastille::before {
+  margin-right: 0.3rem;
+  font-size: 0.62rem;
+  opacity: 0.8;
+}
+.ve-pastille--sous::before { content: "▼"; }
+.ve-pastille--dessus::before { content: "▲"; }
+.ve-pastille--proche::before { content: "="; font-size: 0.72rem; }
+.ve-chiffre-ligne .ve-pastille {
+  margin: 0 0 0.3rem;
+}
+
+/* Tuiles larges (investissement, dette) : chiffre à gauche, complément à droite */
+.ve-carte-corps {
+  flex: 1 1 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: 1.2rem;
+}
+.ve-carte-principal {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.ve-carte-cote {
+  min-width: 0;
+  padding-left: 1.2rem;
+  border-left: 1px solid #f1e9de;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.ve-cote-titre {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--mbl-muted);
+  margin: 0;
+}
+.ve-carte-cote .ve-fonctions {
+  margin-top: 0.4rem;
+  grid-template-columns: minmax(0, 1.5fr) minmax(2.5rem, 0.7fr) auto;
+}
+.ve-carte-cote .ve-jauge {
+  margin-top: 0.7rem;
+}
+
+@media (max-width: 1100px) {
+  .ve-carte-corps {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.7rem;
+  }
+  .ve-carte-cote {
+    padding: 0.6rem 0 0;
+    border-left: 0;
+    border-top: 1px solid #f1e9de;
+  }
+}
+
+/* Courbe d'évolution sous le texte : elle remplit le bas de la tuile */
+.ve-courbe-bas {
+  flex: 1 1 auto;
+  display: flex;
+  align-items: stretch;
+  min-height: 2.2rem;
+  max-height: 5.5rem;
+  margin-top: auto;
+  padding: 0.6rem 0 0.25rem;
+}
+.ve-courbe-bas .ve-courbe {
+  flex: 1 1 auto;
+  height: auto;
+  margin: 0 4px;
+}
+.ve-courbe-bas .ve-courbe svg {
+  height: 100%;
+}
+/* Pastille au-dessus d'une jauge : place pour le repère de strate */
+.ve-pastille + .ve-jauge {
+  margin-top: 0.95rem;
+}
+
+/* Smartphone : les commandes (exercice, unité, PDF) passent à la ligne au
+   lieu d'élargir la page */
+@media (max-width: 640px) {
+  .ve-entete-droite {
+    flex: 1 1 100%;
+    min-width: 0;
+    text-align: left;
+  }
+  .ve-actions {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+  }
+}
+/* Taux d'épargne dans la phrase « soit 7,3 % des recettes… » */
+.ve-sous-titre .ve-niveau {
+  font-size: inherit;
+  font-weight: 600;
+}
+
+/* Équilibre chiffres / textes : la question en titre et les phrases
+   d'accompagnement prennent plus de place, le chiffre principal moins
+   (environ −25 %, graisse moyenne). Ces règles, placées en dernier,
+   reprennent chaque palier d'écran défini plus haut. */
+.ve-notion {
+  margin: 0 0 0.1rem;
+  padding-right: 2.7rem;
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ve-discret);
+}
+.ve-chiffre {
+  font-size: 1.05rem;
+  font-weight: 500;
+}
+.ve-sous-titre {
+  font-size: 0.82rem;
+  color: var(--mbl-muted);
+}
+.ve-strate {
+  font-size: 0.8rem;
+}
+.ve-cote-titre,
+.ve-fonctions {
+  color: var(--mbl-ink);
+}
+@media (min-width: 821px) and (max-height: 800px) {
+  .ve-chiffre { font-size: 0.95rem; }
+  .ve-sous-titre { font-size: 0.78rem; }
+}
+@media (min-width: 981px) and (min-height: 821px) {
+  .ve-chiffre { font-size: 1.2rem; }
+  .ve-sous-titre { font-size: 0.9rem; }
+  .ve-strate { font-size: 0.86rem; }
+  .ve-notion { font-size: 0.7rem; }
+}
+@media (min-width: 1500px) and (min-height: 950px) {
+  .ve-chiffre { font-size: 1.45rem; }
+  .ve-sous-titre,
+  .ve-strate { font-size: 0.95rem; }
+  .ve-notion { font-size: 0.74rem; }
+}
+@media (max-width: 820px) {
+  .ve-chiffre { font-size: 1.05rem; }
+}
+
+/* Pied de page des sources : organismes en toutes lettres, détail au clic */
+.ve-sources > summary {
+  list-style: none;
+  cursor: pointer;
+}
+.ve-sources > summary::-webkit-details-marker {
+  display: none;
+}
+.ve-sources-plus {
+  margin-left: 0.4rem;
+  color: var(--mbl-accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.ve-sources-plus::after {
+  content: " ›";
+}
+.ve-sources[open] .ve-sources-plus::after {
+  content: " ‹";
+}
+.ve-sources[open] .ve-sources-plus {
+  color: var(--mbl-muted);
+}
+.ve-sources-detail {
+  margin: 0.25rem 0 0;
+}
+@media print {
+  .ve-sources-plus { display: none; }
+  .ve-sources .ve-sources-detail { display: block; }
+}
+
+/* Deuxième rangée : investissement, dette et intercommunalité. Sur grand
+   écran, grille de 12 colonnes : 4 tuiles de 3 colonnes en haut, puis
+   5 + 4 + 3. En dessous de 981 px, la grille de 2 puis 1 colonne s'applique
+   (l'intercommunalité prend alors toute la largeur). */
+@media (min-width: 981px) {
+  .ve-tableau { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  .ve-tableau > .ve-carte { grid-column: span 3; }
+  .ve-tableau > .ve-carte--investissement { grid-column: span 5; }
+  .ve-tableau > .ve-carte--dette { grid-column: span 4; }
+  .ve-tableau > .ve-carte--interco { grid-column: span 3; }
+}
+@media (min-width: 821px) and (max-width: 980px) {
+  .ve-carte--interco { grid-column: span 2; }
+}
+
+/* Tuile d'information sans lien (intercommunalité d'une région) */
+.ve-carte--fixe { cursor: default; }
+.ve-carte--fixe:hover,
+.ve-carte--fixe:focus { border-color: var(--ve-trait); transform: none; }
+
+/* Intercommunalité : nom de l'EPCI en guise de chiffre, liste des syndicats */
+.ve-carte--interco .ve-chiffre {
+  font-size: 1.05rem;
+  line-height: 1.25;
+  white-space: normal;
+}
+.ve-carte--interco .ve-chiffre-ligne .ve-chiffre { flex: 1 1 auto; }
+.ve-carte--interco .ve-titre { padding-right: 2.6rem; }
+.ve-interco-syndicats { margin-top: 0.45rem; }
+.ve-interco-liste {
+  list-style: none;
+  margin: 0.25rem 0 0;
+  padding: 0;
+  font-size: 0.78rem;
+  line-height: 1.35;
+}
+.ve-interco-liste li {
+  position: relative;
+  padding-left: 0.75rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ve-interco-liste li::before {
+  content: "";
+  position: absolute;
+  left: 0.1rem;
+  top: 0.55em;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--mbl-accent);
+}
+.ve-interco-suite,
+.ve-interco-via,
+.ve-interco-vide {
+  margin: 0.2rem 0 0;
+  font-size: 0.72rem;
+  color: var(--ve-discret);
+}
+.ve-interco-vide { margin-top: 0.45rem; }
+@media (min-width: 1500px) and (min-height: 950px) {
+  .ve-carte--interco .ve-chiffre { font-size: 1.25rem; }
+  .ve-interco-liste { font-size: 0.86rem; }
+}
+
+/* Titre d'une tuile à deux boutons ronds (Comprendre, Exporter) : il
+   s'arrête avant les boutons */
+:where(.ve-carte:has(.ve-carte-actions > :nth-child(2))) .ve-titre { padding-right: 3.9rem; }
+@media (max-width: 520px) {
+  :where(.ve-carte:has(.ve-carte-actions > :nth-child(2))) .ve-titre { padding-right: 4.5rem; }
+}

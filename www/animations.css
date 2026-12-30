@@ -1,0 +1,58 @@
+/* Animations à l'ouverture des rubriques (www/animations.js), sur le modèle
+   de la tuile « Qui paie ses impôts ? » (il-face-entree, il-barre-pousse) */
+
+/* Tuiles : apparition décalée */
+.mba-entree {
+  animation: mba-entree 0.45s cubic-bezier(0.22, 0.8, 0.24, 1) both;
+}
+@keyframes mba-entree {
+  from { opacity: 0; transform: translateY(10px) scale(0.985); }
+}
+
+/* Barres : elles poussent depuis la ligne du zéro, colonne après colonne */
+.mba-pousse .gt-barre {
+  transform-box: view-box;
+  transform-origin: 0 var(--zero, 100%);
+  animation: mba-pousse 0.55s cubic-bezier(0.22, 0.8, 0.24, 1) both;
+}
+@keyframes mba-pousse {
+  from { transform: scaleY(0); }
+}
+
+/* Courbes : tracées de gauche à droite */
+.mba-trace polyline {
+  stroke-dasharray: var(--l);
+  animation: mba-trace 0.9s cubic-bezier(0.45, 0.05, 0.25, 1) both;
+}
+@keyframes mba-trace {
+  from { stroke-dashoffset: var(--l); }
+  to { stroke-dashoffset: 0; }
+}
+
+/* Points, valeurs et étiquettes : à la fin du tracé */
+.mba-svg .gt-point,
+.mba-svg .gt-valeurs,
+.mba-svg .gt-etiquettes,
+.mba-svg .gt-picto {
+  animation: mba-apparait 0.35s ease-out both;
+  animation-delay: var(--mba-fin, 0.5s);
+}
+@keyframes mba-apparait {
+  from { opacity: 0; }
+}
+
+/* Jauges : elles s'allongent depuis la gauche */
+.mba-allonge {
+  transform-origin: left center;
+  animation: mba-allonge 0.6s cubic-bezier(0.22, 0.8, 0.24, 1) both;
+}
+@keyframes mba-allonge {
+  from { transform: scaleX(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mba-entree, .mba-pousse .gt-barre, .mba-trace polyline, .mba-svg *, .mba-allonge { animation: none !important; }
+}
+@media print {
+  .mba-entree, .mba-pousse .gt-barre, .mba-trace polyline, .mba-svg *, .mba-allonge { animation: none !important; }
+}

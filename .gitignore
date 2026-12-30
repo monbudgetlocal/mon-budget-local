@@ -1,0 +1,24 @@
+.Rproj.user/
+.Rhistory
+.RData
+.Ruserdata
+.DS_Store
+rsconnect/
+cache/
+*.pdf
+
+# Référentiel régénéré par data-raw/01_collectivites_reference.R
+data-raw/collectivites_reference.rds
+
+# Remarques du bêta test rapatriées (data-raw/10_beta_test.R)
+revue/
+
+# Traces de testthat après un échec
+tests/testthat/_problems/
+tests/testthat/testthat-problems.rds
+
+# Clé d'accès au document du bêta test (R/beta_test.R)
+.Renviron
+
+# Fichiers exportés depuis l'application
+exports/

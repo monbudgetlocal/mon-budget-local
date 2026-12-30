@@ -1,0 +1,1524 @@
+/* Rubrique « Santé financière » (mode citoyen). Les tuiles reprennent le
+   style des cartes de la vue d'ensemble (ve-carte), sans clic. */
+
+.mbl-body:has(> .shiny-panel-conditional:not([style*="none"]) > .sf) {
+  max-width: 1240px;
+  padding-top: 1rem;
+}
+.sf .ve-entete {
+  margin-bottom: 0.8rem;
+}
+.sf-grille {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+.sf-carte--large {
+  grid-column: 1 / -1;
+}
+.sf .ve-carte.sf-carte {
+  cursor: default;
+  padding: 1rem 1.2rem 1rem;
+  display: block;
+}
+/* Tuiles non cliquables : liseré fin, sans effet de survol */
+.sf .ve-carte.sf-carte:hover,
+.sf .ve-carte.sf-carte:focus {
+  transform: none;
+  border-color: var(--ve-trait);
+}
+.sf .ve-titre {
+  font-size: 1.1rem;
+}
+.sf .ve-question {
+  font-size: 0.86rem;
+  max-width: 60rem;
+}
+
+/* Légende : trait de couleur, nom, dernière valeur */
+.sf-legende {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.6rem;
+  margin: 0.8rem 0 0.4rem;
+  font-size: 0.86rem;
+}
+.sf-legende-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+.sf-legende-trait {
+  width: 22px;
+  height: 3px;
+  border-radius: 2px;
+}
+.sf-legende-valeur {
+  font-weight: 700;
+}
+.sf-legende-zones {
+  color: var(--mbl-muted);
+  font-size: 0.78rem;
+  margin-left: auto;
+}
+.sf-zone {
+  width: 14px;
+  height: 10px;
+  border-radius: 2px;
+  margin-left: 0.3rem;
+}
+.sf-zone--vigilance { background: rgba(217, 164, 65, 0.35); }
+.sf-zone--alerte { background: rgba(201, 73, 59, 0.25); }
+
+/* Graphique SVG */
+.gt {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 420px;
+}
+.gt-grille {
+  stroke: #efe7dc;
+  stroke-width: 1;
+}
+.gt-zero {
+  stroke: #b8aa9b;
+  stroke-width: 1.2;
+}
+.gt-axe {
+  font-size: 12px;
+  fill: #8c7d6e;
+  font-family: inherit;
+}
+.gt-point {
+  cursor: help;
+  transition: r 0.12s ease;
+}
+.gt-point:hover,
+.gt-point.mbl-touche {
+  r: 6.5;
+}
+
+.sf-explication {
+  font-size: 0.8rem;
+  color: var(--mbl-muted);
+  margin: 0.4rem 0 0.2rem;
+  line-height: 1.45;
+}
+.sf .ve-source {
+  margin-top: 0.3rem;
+}
+
+@media (max-width: 820px) {
+  .sf-grille {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sf-legende-zones {
+    margin-left: 0;
+  }
+}
+
+/* Rubrique Dette (même mise en page) : légende de la moyenne en tirets */
+.sf-legende-trait--tirets {
+  background: repeating-linear-gradient(90deg, currentColor 0 6px, transparent 6px 10px) !important;
+  color: #8c7d6e;
+}
+.gt-barre {
+  cursor: help;
+  transition: opacity 0.12s ease;
+}
+.gt-barre:hover {
+  opacity: 0.8;
+}
+.dt .sf-carte .ve-question {
+  min-height: 2.6em;
+}
+
+/* Légende : pastille carrée pour les barres */
+.sf-legende-barre {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+}
+
+/* Cases à cocher élégantes : pastilles cliquables avec coche */
+.sf-bascules {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0.7rem 0 0.1rem;
+}
+.sf-bascule {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.28rem 0.7rem 0.28rem 0.5rem;
+  border: 1px solid #e7ded2;
+  border-radius: 999px;
+  background: #fff;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--mbl-muted);
+  cursor: pointer;
+  user-select: none;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+.sf-bascule input {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 15px;
+  height: 15px;
+  margin: 0;
+  border: 1.5px solid #c9bcae;
+  border-radius: 4px;
+  background: #fff;
+  display: grid;
+  place-content: center;
+  cursor: pointer;
+}
+.sf-bascule input::after {
+  content: "";
+  width: 8px;
+  height: 4px;
+  border-left: 2px solid #fff;
+  border-bottom: 2px solid #fff;
+  transform: rotate(-45deg) translate(1px, -1px);
+  opacity: 0;
+}
+.sf-bascule input:checked {
+  background: var(--mbl-accent);
+  border-color: var(--mbl-accent);
+}
+.sf-bascule input:checked::after {
+  opacity: 1;
+}
+.sf-bascule:has(input:checked) {
+  border-color: var(--mbl-accent);
+  background: var(--mbl-accent-soft);
+  color: var(--mbl-accent);
+}
+.sf-bascule:hover {
+  border-color: var(--mbl-accent);
+}
+.sf-bascule input:focus-visible {
+  outline: 2px solid var(--mbl-accent);
+  outline-offset: 2px;
+}
+
+/* Familles masquées depuis la légende : séries (et axe) cachées, entrée de
+   légende pâlie et barrée, toujours cliquable pour les réafficher */
+.sf-masque-barres .gt-barres,
+.sf-masque-courbes .gt-courbes {
+  display: none;
+}
+.sf-masque-barres .sf-legende-item--bascule.sf-legende--barres,
+.sf-masque-courbes .sf-legende-item--bascule.sf-legende--courbes,
+.sf-masque-part .sf-legende-item--bascule.sf-legende--part,
+.sf-masque-taux .sf-legende-item--bascule.sf-legende--taux,
+.sf-masque-flux .sf-legende-item--bascule.sf-legende--flux,
+.sf-masque-annuite .sf-legende-item--bascule.sf-legende--annuite,
+.sf-masque-eg .sf-legende-item--bascule.sf-legende--eg,
+.sf-masque-eb .sf-legende-item--bascule.sf-legende--eb,
+.sf-masque-en .sf-legende-item--bascule.sf-legende--en,
+.sf-masque-capital .sf-legende-item--bascule.sf-legende--capital,
+.sf-masque-interets .sf-legende-item--bascule.sf-legende--interets {
+  opacity: 0.38;
+}
+.sf-masque-barres .sf-legende--barres .sf-legende-nom,
+.sf-masque-courbes .sf-legende--courbes .sf-legende-nom,
+.sf-masque-part .sf-legende--part .sf-legende-nom,
+.sf-masque-taux .sf-legende--taux .sf-legende-nom,
+.sf-masque-flux .sf-legende--flux .sf-legende-nom,
+.sf-masque-annuite .sf-legende--annuite .sf-legende-nom,
+.sf-masque-eg .sf-legende--eg .sf-legende-nom,
+.sf-masque-eb .sf-legende--eb .sf-legende-nom,
+.sf-masque-en .sf-legende--en .sf-legende-nom,
+.sf-masque-capital .sf-legende--capital .sf-legende-nom,
+.sf-masque-interets .sf-legende--interets .sf-legende-nom {
+  text-decoration: line-through;
+}
+.sf-legende-item--bascule {
+  cursor: pointer;
+  user-select: none;
+  border-radius: 6px;
+  padding: 0.05rem 0.25rem;
+  margin: 0 -0.25rem;
+  transition: background 0.12s ease, opacity 0.12s ease;
+}
+.sf-legende-item--bascule:hover {
+  background: #f6f1ea;
+}
+.sf-legende-item--bascule:focus-visible {
+  outline: 2px solid var(--mbl-accent);
+  outline-offset: 1px;
+}
+
+/* Lien discret « + moyenne de la strate », en bout de légende */
+.sf-lien-strate {
+  all: unset;
+  cursor: pointer;
+  font-size: 0.78rem;
+  color: var(--mbl-muted);
+  border-bottom: 1px dotted currentColor;
+  line-height: 1.2;
+  align-self: center;
+}
+.sf-lien-strate:hover,
+.sf-lien-strate:focus-visible {
+  color: var(--mbl-accent);
+}
+
+/* Interrupteur « En taux / En montant » : une seule vue visible */
+.sf-vue {
+  margin: 0.7rem 0 0.1rem;
+}
+.sf-carte:not(.sf-vue-taux) .sf-vue-bloc--taux,
+.sf-carte:not(.sf-vue-montant) .sf-vue-bloc--montant {
+  display: none;
+}
+.gt-ecart {
+  cursor: help;
+}
+
+/* Années électorales (option du menu « Affichage ») */
+.gt-reperes {
+  display: none;
+}
+.dt-elections .gt-reperes {
+  display: inline;
+}
+.gt-repere {
+  stroke: #1f3a5f;
+  stroke-width: 1.4;
+  stroke-dasharray: 3 3;
+  opacity: 0.7;
+  cursor: help;
+}
+.gt-repere-texte {
+  font-size: 10px;
+  font-weight: 700;
+  fill: #1f3a5f;
+  font-family: inherit;
+}
+
+/* Séries masquables d'un graphique mixte (Coût de la dette) */
+.sf-masque-part .gt-serie--part,
+.sf-masque-taux .gt-serie--taux,
+.sf-masque-flux .gt-serie--flux,
+.sf-masque-annuite .gt-serie--annuite,
+.sf-masque-eg .gt-serie--eg,
+.sf-masque-eb .gt-serie--eb,
+.sf-masque-en .gt-serie--en,
+.sf-masque-strate .gt-serie--strate,
+.sf-masque-capital .gt-serie--capital,
+.sf-masque-interets .gt-serie--interets,
+.sf-masque-strate .sf-legende--strate,
+.sf-masque-nationale .gt-serie--nationale,
+.sf-masque-nationale .sf-legende--nationale,
+.sf-masque-part.sf-masque-taux .gt-axe-droit {
+  display: none;
+}
+.gt-point--carre:hover,
+.gt-point--carre.mbl-touche {
+  stroke-width: 3.2;
+}
+
+/* Figuré de la courbe dans la légende : rond ou carré au milieu du trait */
+.sf-legende-trait--rond,
+.sf-legende-trait--carre {
+  position: relative;
+}
+.sf-legende-trait--rond::after,
+.sf-legende-trait--carre::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  transform: translate(-50%, -50%);
+  background: #fff;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+}
+.sf-legende-trait--carre::after {
+  border-radius: 1px;
+}
+.sf-masque-strate .gt-recentrable {
+  transform: translateX(var(--recentrage));
+}
+
+/* ── Chapitres ───────────────────────────────────────────────────────── */
+.sf-chapitre {
+  margin-top: 1.9rem;
+}
+.sf-chapitre-entete {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  margin-bottom: 0.8rem;
+}
+.sf-chapitre-numero {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--mbl-accent-soft);
+  color: var(--mbl-accent);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  width: 2rem;
+  height: 2rem;
+  font-size: 1rem;
+  margin-top: 0.1rem;
+}
+.sf-chapitre-titre {
+  font-size: 1.3rem;
+  font-weight: 600;
+  margin: 0 0 0.2rem;
+  color: var(--mbl-ink);
+}
+.sf-chapitre-intro {
+  margin: 0;
+  max-width: 52rem;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: var(--mbl-muted);
+}
+
+@media (max-width: 640px) {
+  .sf-chapitre-titre { font-size: 1.12rem; }
+}
+
+/* Tuile en pleine largeur : dessin allongé sur écran large, dessin habituel
+   sur écran étroit (graphique_deux_formats) */
+.gf-etroit { display: none; }
+@media (max-width: 820px) {
+  .gf-large { display: none; }
+  .gf-etroit { display: block; }
+}
+
+/* Impôts locaux, tuile 2 (face « évolutions », mode pro) : bouton et fenêtre « Nomenclature » */
+.il-bouton-nomenclature {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  height: 20px;
+  padding: 0 0.55rem;
+  border: 1px solid var(--ve-trait);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--ve-discret);
+  font: inherit;
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.il-bouton-nomenclature svg {
+  width: 12px;
+  height: 12px;
+}
+.il-bouton-nomenclature:hover,
+.il-bouton-nomenclature:focus-visible {
+  border-color: var(--mbl-accent);
+  color: var(--mbl-accent);
+  outline: none;
+}
+.il-dialogue {
+  width: min(980px, calc(100vw - 32px));
+}
+.il-dialogue details.il-nomenclature {
+  margin-top: 0.9rem;
+  border-top: 1px solid #e7ded2;
+  padding-top: 0.5rem;
+}
+.il-dialogue details > summary {
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 0.92rem;
+}
+.il-dialogue details.il-hors {
+  margin-top: 1rem;
+}
+.il-dialogue details.il-hors > summary {
+  font-weight: 600;
+  font-size: 0.85rem;
+  color: var(--mbl-muted);
+}
+.il-croise {
+  display: grid;
+  grid-template-columns: 190px minmax(0, 1fr) 170px;
+  font-size: 0.82rem;
+  line-height: 1.4;
+  margin-top: 0.6rem;
+}
+.il-croise-entete {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--mbl-muted);
+  padding: 0 0.6rem 0.35rem;
+  border-bottom: 1px solid #e7ded2;
+}
+.il-croise-section {
+  grid-column: 1 / -1;
+  font-weight: 700;
+  font-size: 0.88rem;
+  padding: 0.9rem 0.6rem 0.35rem;
+  border-bottom: 1px solid #e7ded2;
+}
+.il-croise-tranche,
+.il-croise-comptes,
+.il-croise-bloc {
+  padding: 0.55rem 0.6rem;
+  border-bottom: 1px solid #f3ede5;
+}
+.il-croise-tranche {
+  border-left: 3px solid var(--k);
+}
+.il-croise-nom {
+  font-weight: 700;
+}
+.il-croise-precision,
+.il-croise-motif {
+  font-size: 0.74rem;
+  color: var(--mbl-muted);
+}
+.il-croise-motif {
+  margin-top: 0.3rem;
+  font-style: italic;
+}
+.il-croise-total {
+  margin-top: 0.2rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.il-pilule {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.15rem 0.55rem;
+  border: 1px solid var(--k);
+  border-radius: 8px;
+  font-size: 0.74rem;
+  font-weight: 600;
+}
+.il-pilule i {
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
+  background: var(--k);
+  flex: none;
+}
+.il-compte {
+  display: flex;
+  gap: 0.5rem;
+  align-items: baseline;
+  color: var(--mbl-muted);
+  cursor: default;
+}
+.il-compte code {
+  flex: none;
+  min-width: 4.6rem;
+  font-size: 0.72rem;
+  color: var(--mbl-muted);
+}
+.il-compte-libelle {
+  flex: 1;
+}
+.il-compte-motif {
+  display: block;
+  font-size: 0.72rem;
+  font-style: italic;
+}
+.il-compte-montant {
+  flex: none;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.il-compte.il-utilise {
+  color: var(--mbl-ink);
+}
+.il-compte.il-utilise .il-compte-libelle,
+.il-compte.il-utilise .il-compte-montant {
+  font-weight: 700;
+}
+.il-compte-groupe {
+  margin: 0.45rem 0 0.1rem;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--mbl-muted);
+}
+.il-compte-groupe:first-child {
+  margin-top: 0;
+}
+.il-compte-groupe .il-compte-motif {
+  font-weight: 400;
+}
+.il-hors .il-compte {
+  padding: 0.1rem 0.6rem;
+}
+@media (max-width: 720px) {
+  .il-croise { grid-template-columns: minmax(0, 1fr); }
+  .il-croise-entete { display: none; }
+  .il-croise-tranche { border-bottom: none; padding-bottom: 0.2rem; }
+  .il-croise-comptes { border-bottom: none; border-left: 3px solid transparent; padding-top: 0.2rem; }
+  .il-croise-bloc { padding-top: 0; }
+}
+/* Figuré « losange » (total) dans la légende : un losange seul, sans trait */
+.sf-legende-trait--losange {
+  width: 10px !important;
+  height: 10px !important;
+  margin: 0 3px;
+  transform: rotate(45deg);
+  border-radius: 1px;
+}
+
+/* Impôts locaux, tuile « Quels impôts lui rapportent le plus ? » : palmarès
+   d'une année, défilement interne (www/impots_locaux.js) */
+.il-palmares-commandes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin: 0.35rem 0 0.55rem;
+}
+.mbl-annee-tuile {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  height: 28px;
+  padding: 0 0.3rem 0 0.55rem;
+  border: 1px solid var(--ve-trait);
+  border-radius: 999px;
+  color: var(--ve-discret);
+  margin: 0;
+}
+.mbl-annee-tuile svg {
+  width: 14px;
+  height: 14px;
+}
+.mbl-annee-tuile-choix {
+  border: 0;
+  background: transparent;
+  font: inherit;
+  font-weight: 700;
+  font-size: 0.85rem;
+  color: var(--mbl-ink);
+  cursor: pointer;
+  padding: 0 0.1rem;
+}
+.mbl-annee-tuile-choix:focus-visible {
+  outline: 2px solid var(--mbl-accent);
+  border-radius: 4px;
+}
+/* Menus des tuiles : même flèche dans tous les navigateurs (Safari garde
+   sinon son habillage gris) */
+.mbl-annee-tuile-choix,
+.il-taux-impot {
+  appearance: none;
+  -webkit-appearance: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%236b5d52' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 0.2rem center;
+}
+.mbl-annee-tuile > .mbl-annee-tuile-choix,
+.mbl-annee-tuile > .il-taux-impot { padding-right: 1.1rem; }
+.il-palmares-tri {
+  display: inline-flex;
+  padding: 2px;
+  border: 1px solid var(--ve-trait);
+  border-radius: 999px;
+  background: #faf6f0;
+}
+.il-palmares-tri button {
+  border: 0;
+  background: transparent;
+  border-radius: 999px;
+  padding: 0.2rem 0.65rem;
+  font: inherit;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--ve-discret);
+  cursor: pointer;
+}
+.il-palmares-tri button[aria-pressed="true"] {
+  background: #fff;
+  color: var(--mbl-ink);
+  box-shadow: 0 1px 2px rgba(43, 36, 32, 0.15);
+}
+.il-palmares-tri button:focus-visible {
+  outline: 2px solid var(--mbl-accent);
+}
+.il-palmares-cadre {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.il-palmares-defile {
+  max-height: 336px;
+  overflow-y: auto;
+  scroll-behavior: smooth;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  -webkit-mask-image: linear-gradient(#000 calc(100% - 12px), transparent);
+  mask-image: linear-gradient(#000 calc(100% - 12px), transparent);
+}
+.il-palmares-defile::-webkit-scrollbar {
+  display: none;
+}
+.il-palmares-cadre.il-au-bout .il-palmares-defile {
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+.il-palmares-defile:focus-visible {
+  outline: 2px solid var(--mbl-accent);
+  outline-offset: 2px;
+}
+.il-palmares-liste {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.il-palmares-ligne {
+  display: grid;
+  grid-template-columns: 1.3rem 30px minmax(0, 1fr);
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.3rem 0.1rem;
+  border-bottom: 1px solid #f1ebe2;
+}
+.il-palmares-ligne.il-debut-bloc::before {
+  content: attr(data-bloc);
+  grid-column: 1 / -1;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--k);
+  padding-top: 0.35rem;
+}
+.il-palmares-rang {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--ve-discret);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.il-palmares-icone {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: var(--k);
+  background: color-mix(in srgb, var(--k) 13%, #fff);
+}
+.il-palmares-icone svg {
+  width: 17px;
+  height: 17px;
+}
+.il-palmares-corps {
+  min-width: 0;
+}
+.il-palmares-tete {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.6rem;
+}
+.il-palmares-nom {
+  font-size: 0.84rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+.il-palmares-montant {
+  font-size: 0.84rem;
+  font-weight: 700;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.il-palmares-jauge {
+  height: 6px;
+  margin: 0.2rem 0 0.1rem;
+  border-radius: 999px;
+  background: #f1ebe2;
+  overflow: hidden;
+}
+.il-palmares-jauge > span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--k);
+  transition: width 0.4s ease;
+}
+.il-negatif .il-palmares-jauge > span {
+  background: repeating-linear-gradient(135deg, var(--k) 0 4px, color-mix(in srgb, var(--k) 45%, #fff) 4px 7px);
+}
+.il-negatif .il-palmares-montant {
+  color: var(--ve-alerte);
+}
+.il-palmares-sous {
+  font-size: 0.72rem;
+  color: var(--ve-discret);
+}
+.il-palmares-pied {
+  margin: 0.5rem 0 0.2rem;
+  font-size: 0.76rem;
+  color: var(--ve-discret);
+  text-align: right;
+}
+.il-palmares-suite {
+  align-self: center;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  margin-top: 0.35rem;
+  height: 28px;
+  padding: 0 0.75rem 0 0.55rem;
+  border: 1px solid var(--ve-trait);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--ve-discret);
+  font: inherit;
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.il-palmares-suite svg {
+  width: 16px;
+  height: 16px;
+  transition: transform 0.25s ease;
+}
+.il-palmares-suite:hover,
+.il-palmares-suite:focus-visible {
+  border-color: var(--mbl-accent);
+  color: var(--mbl-accent);
+  outline: none;
+}
+.il-palmares-cadre.il-au-bout .il-palmares-suite svg {
+  transform: rotate(180deg);
+}
+.il-palmares-cadre.il-tout-visible .il-palmares-suite {
+  display: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .il-palmares-defile { scroll-behavior: auto; }
+  .il-palmares-jauge > span, .il-palmares-suite svg { transition: none; }
+}
+
+/* Palmarès : total de l'année et sous-totaux par catégorie */
+.il-palmares-total {
+  margin: 0 0 0.45rem;
+}
+.il-palmares-total-chiffre {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.6rem;
+  font-size: 0.8rem;
+  color: var(--ve-discret);
+}
+.il-palmares-total-chiffre strong {
+  font-size: 1.25rem;
+  color: var(--mbl-ink);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.il-palmares-categories {
+  list-style: none;
+  margin: 0.3rem 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.15rem 0.9rem;
+  font-size: 0.74rem;
+  color: var(--ve-discret);
+}
+.il-palmares-categories li {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-width: 0;
+}
+.il-palmares-categories strong {
+  margin-left: auto;
+  color: var(--k);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.il-pastille-k {
+  flex: none;
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
+  background: var(--k);
+}
+
+/* Tuile « Qui paie ses impôts ? » : filtres de catégories, anneau */
+/* Sélecteur de catégories : capsule à quatre segments (même famille que
+   « Par montant / Par catégorie ») ; segment retenu en relief, pastille
+   pleine ; segment écarté en retrait, pastille creuse */
+.il-contrib-filtres {
+  display: inline-flex;
+  padding: 2px;
+  border: 1px solid var(--ve-trait);
+  border-radius: 999px;
+  background: #faf6f0;
+}
+.il-contrib-filtres button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.2rem 0.55rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  font: inherit;
+  font-size: 0.74rem;
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--ve-discret);
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+}
+.il-contrib-filtres button .il-pastille-k {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  transition: background 0.15s ease, box-shadow 0.15s ease;
+}
+.il-contrib-filtres button[aria-pressed="true"] {
+  background: #fff;
+  color: var(--mbl-ink);
+  box-shadow: 0 1px 2px rgba(43, 36, 32, 0.15);
+}
+.il-contrib-filtres button[aria-pressed="false"] {
+  color: #a89a8a;
+}
+.il-contrib-filtres button[aria-pressed="false"] .il-pastille-k {
+  background: transparent;
+  box-shadow: inset 0 0 0 1.5px var(--k);
+}
+.il-contrib-filtres button:hover {
+  color: var(--mbl-ink);
+}
+.il-contrib-filtres button:focus-visible {
+  outline: 2px solid var(--mbl-accent);
+}
+.il-contrib-vue {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(150px, 210px) minmax(0, 1fr);
+  align-items: center;
+  gap: 1.1rem;
+  margin: 0.4rem 0;
+}
+.il-donut {
+  position: relative;
+  aspect-ratio: 1;
+}
+.il-donut svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.il-donut circle[data-type] {
+  transition: opacity 0.2s ease;
+  cursor: default;
+}
+.il-donut circle.il-estompe {
+  opacity: 0.25;
+}
+.il-donut-centre {
+  position: absolute;
+  inset: 22%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  pointer-events: none;
+  font-size: 0.72rem;
+  color: var(--ve-discret);
+  line-height: 1.2;
+}
+.il-donut-centre strong {
+  font-size: 1.05rem;
+  color: var(--mbl-ink);
+  white-space: nowrap;
+}
+.il-contrib-legende {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.il-contrib-legende li {
+  display: grid;
+  grid-template-columns: 11px minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.38rem 0.2rem;
+  border-bottom: 1px solid #f1ebe2;
+  font-size: 0.82rem;
+  cursor: default;
+}
+.il-contrib-legende li:hover {
+  background: #faf6f0;
+}
+.il-contrib-legende .il-pastille-k {
+  width: 11px;
+  height: 11px;
+  border-radius: 3px;
+}
+.il-contrib-nom {
+  font-weight: 600;
+}
+.il-contrib-part {
+  color: var(--ve-discret);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+}
+.il-contrib-legende strong {
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.il-contrib-dont {
+  grid-column: 2 / -1;
+  margin-top: -0.2rem;
+  font-size: 0.72rem;
+  color: var(--ve-discret);
+}
+.il-contrib-legende li.il-a-estime .il-pastille-k {
+  background: repeating-linear-gradient(45deg, var(--k) 0 2px, color-mix(in srgb, var(--k) 35%, white) 2px 4px);
+}
+/* Tuiles à anneau : l'anneau passe au-dessus quand la tuile est étroite */
+.il-carte-categories,
+.il-carte-contribuables {
+  container-type: inline-size;
+}
+/* Colonne flexible (au lieu du bloc des tuiles .sf) : la face visible
+   occupe toute la hauteur de la ligne */
+.sf .ve-carte.il-carte-categories,
+.sf .ve-carte.il-carte-contribuables {
+  display: flex;
+  flex-direction: column;
+}
+@container (max-width: 540px) {
+  .il-contrib-vue {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .il-donut {
+    width: min(180px, 60%);
+    justify-self: center;
+  }
+}
+/* Tuile 2 : l'anneau occupe la hauteur laissée par la tuile 1 (même ligne) */
+.il-carte-categories .il-contrib-vue {
+  align-items: center;
+  grid-template-columns: minmax(150px, 230px) minmax(0, 1fr);
+}
+
+/* Tuile « Comment se répartissent ses impôts ? » : deux faces (anneau d'une
+   année, évolutions en barres empilées) et bascule animée */
+.il-face {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+.il-face[hidden] {
+  display: none !important;
+}
+.ve-carte.il-bascule {
+  overflow: hidden;
+}
+.il-face.il-sortie {
+  animation: il-face-sortie 0.2s ease-in forwards;
+}
+.il-face.il-entree,
+.il-taux-panneau.il-entree {
+  animation: il-face-entree 0.38s cubic-bezier(0.22, 0.8, 0.24, 1) both;
+}
+@keyframes il-face-sortie {
+  to { opacity: 0; transform: translateY(-6px) scale(0.985); filter: blur(1.5px); }
+}
+@keyframes il-face-entree {
+  from { opacity: 0; transform: translateY(10px) scale(0.985); filter: blur(1.5px); }
+}
+/* Les barres poussent depuis l'axe, colonne après colonne */
+.il-pousse .gt-barre {
+  transform-box: view-box;
+  transform-origin: 0 var(--zero, 100%);
+  animation: il-barre-pousse 0.55s cubic-bezier(0.22, 0.8, 0.24, 1) both;
+  animation-delay: calc(0.12s + var(--i, 0) * 45ms);
+}
+.il-pousse .gt-point {
+  animation: il-point-apparait 0.35s ease-out both;
+  animation-delay: 0.6s;
+}
+@keyframes il-barre-pousse {
+  from { transform: scaleY(0); }
+}
+@keyframes il-point-apparait {
+  from { opacity: 0; }
+}
+/* L'anneau se déroule */
+.il-deroule circle[stroke-dasharray] {
+  transition: stroke-dasharray 0.6s cubic-bezier(0.22, 0.8, 0.24, 1);
+}
+.il-bouton-face {
+  white-space: nowrap;
+}
+.il-commandes-droite {
+  justify-content: flex-end;
+}
+.il-contrib-legende-barres {
+  margin-top: 0.3rem;
+  gap: 0.3rem 1.1rem;
+  font-size: 0.8rem;
+}
+.il-contrib-vide {
+  margin: 2rem 0;
+  text-align: center;
+  font-size: 0.82rem;
+  color: var(--ve-discret);
+}
+.il-carte-categories .ve-titre,
+.il-carte-contribuables .ve-titre {
+  padding-right: 10rem;
+}
+.il-carte-categories .il-face:has([aria-haspopup="dialog"]) .ve-titre {
+  padding-right: 16.5rem;
+}
+@container (max-width: 540px) {
+  .il-carte-categories .ve-titre,
+  .il-carte-contribuables .ve-titre,
+  .il-carte-categories .il-face:has([aria-haspopup="dialog"]) .ve-titre {
+    padding-right: 0;
+    margin-top: 1.6rem;
+  }
+}
+
+/* Tuile « Comment se répartissent ses impôts ? » */
+.il-cat-donut circle[data-bloc] {
+  cursor: pointer;
+  transition: opacity 0.2s ease, stroke-width 0.2s ease;
+}
+.il-cat-donut circle.il-estompe {
+  opacity: 0.25;
+}
+.il-cat-legende li {
+  cursor: pointer;
+}
+.il-cat-legende li:focus-visible {
+  outline: 2px solid var(--k);
+  outline-offset: -2px;
+}
+.il-cat-detail-tete {
+  display: grid;
+  gap: 0.2rem;
+  margin-bottom: 0.4rem;
+}
+.il-cat-retour {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  padding: 0.15rem 0.5rem 0.15rem 0.25rem;
+  border: 1px solid #e6ddd0;
+  border-radius: 999px;
+  background: #fff;
+  font-size: 0.74rem;
+  color: var(--ve-discret);
+  cursor: pointer;
+}
+.il-cat-retour:hover {
+  background: #faf6f0;
+  color: var(--mbl-ink);
+}
+.il-cat-retour svg {
+  width: 14px;
+  height: 14px;
+}
+.il-cat-detail-nom {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+.il-cat-detail-vote {
+  margin: 0;
+  font-size: 0.74rem;
+  color: var(--ve-discret);
+}
+.il-cat-detail-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 0.3rem 0;
+  border-bottom: 2px solid var(--k);
+  font-size: 0.8rem;
+}
+.il-cat-detail .il-palmares-liste {
+  max-height: 240px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.il-contrib-note {
+  margin: 0.2rem 0 0;
+  font-size: 0.74rem;
+  color: var(--ve-discret);
+}
+@media (max-width: 640px) {
+  .il-contrib-vue {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .il-donut {
+    width: min(220px, 70%);
+    justify-self: center;
+  }
+}
+
+/* Tuile « Quels taux vote-t-elle ? » : sélecteur d'impôt (même capsule que
+   le sélecteur d'année), un panneau par impôt */
+.il-taux-entete {
+  display: flex;
+  align-items: center;
+  margin: 0.15rem 0 0.55rem;
+  min-width: 0;
+}
+.il-taux-choix {
+  max-width: 100%;
+  min-width: 0;
+}
+.il-taux-impot {
+  border: 0;
+  font: inherit;
+  font-weight: 700;
+  font-size: 0.85rem;
+  color: var(--mbl-ink);
+  cursor: pointer;
+  padding: 0 0.1rem;
+  min-width: 0;
+  max-width: 100%;
+  text-overflow: ellipsis;
+}
+.il-taux-impot:focus-visible {
+  outline: 2px solid var(--mbl-accent);
+  border-radius: 4px;
+}
+.il-taux-compte {
+  flex: none;
+  padding: 0.05rem 0.45rem;
+  border-radius: 999px;
+  background: #f3ece2;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--ve-discret);
+  white-space: nowrap;
+}
+.il-taux-note {
+  margin-top: 0.35rem;
+}
+
+/* Barres empilées : sans la série du dessous (capital remboursé masqué),
+   celle du dessus redescend à zéro (--descente, R/graphique_explorer.R) */
+.gt-serie--interets .gt-barre {
+  transition: transform 0.35s cubic-bezier(0.22, 0.8, 0.24, 1);
+}
+.sf-masque-capital .gt-serie--interets .gt-barre {
+  transform: translateY(var(--descente, 0px));
+}
+@media (prefers-reduced-motion: reduce) {
+  .gt-serie--interets .gt-barre {
+    transition: none;
+  }
+}
+
+/* « En bref » : trois voyants colorés (repères ANAFI) */
+.sf-voyants {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.6rem 1.2rem;
+  margin-top: 0.35rem;
+}
+@media (max-width: 820px) {
+  .sf-voyants { grid-template-columns: minmax(0, 1fr); }
+}
+.sf-voyant {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+}
+/* « En bref » de la santé financière : sans fond, un feu tricolore par
+   voyant, la lampe du niveau atteint allumée */
+.mbl-en-bref.sf-en-bref {
+  background: none;
+  border-left: none;
+  border-radius: 0;
+  padding: 0.2rem 0 0.4rem;
+}
+.sf-voyant { align-items: center; gap: 0.8rem; }
+.sf-feu {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 5px;
+  border-radius: 10px;
+  background: #2b2420;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, .4);
+}
+.sf-feu-lampe {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  opacity: 0.18;
+}
+.sf-feu-rouge { background: #e0503f; }
+.sf-feu-orange { background: #f0a92e; }
+.sf-feu-vert { background: #6fae3e; }
+.sf-feu-allume { opacity: 1; }
+.sf-feu-rouge.sf-feu-allume { box-shadow: 0 0 8px 2px rgba(224, 80, 63, .75); }
+.sf-feu-orange.sf-feu-allume { box-shadow: 0 0 8px 2px rgba(240, 169, 46, .75); }
+.sf-feu-vert.sf-feu-allume { box-shadow: 0 0 8px 2px rgba(111, 174, 62, .75); }
+.sf-voyant--bon .sf-voyant-titre { color: #4f7f2a; }
+.sf-voyant--vigilance .sf-voyant-titre { color: #b07a12; }
+.sf-voyant--alerte .sf-voyant-titre { color: #b8392b; }
+.sf-voyant-titre {
+  display: block;
+  font-size: 0.95rem;
+}
+.sf-voyant-texte {
+  margin: 0.1rem 0 0;
+  font-size: 0.88rem;
+  line-height: 1.4;
+}
+
+/* Section repliée « Pour aller plus loin » */
+.sf-plus-loin {
+  margin: 1.4rem 0 0.6rem;
+  border-top: 1px solid #ece3d7;
+  padding-top: 0.8rem;
+}
+.sf-plus-loin > summary {
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.3rem 0.7rem;
+  padding: 0.3rem 0;
+}
+.sf-plus-loin > summary::-webkit-details-marker { display: none; }
+.sf-plus-loin > summary::before {
+  content: "▸";
+  color: var(--mbl-accent);
+  transition: transform 0.15s ease;
+}
+.sf-plus-loin[open] > summary::before { transform: rotate(90deg); }
+.sf-plus-loin-titre {
+  font-weight: 650;
+  color: var(--mbl-ink);
+}
+.sf-plus-loin-detail {
+  color: var(--mbl-muted);
+  font-size: 0.88rem;
+}
+.sf-plus-loin > .sf-grille { margin-top: 0.8rem; }
+.sf-carte:not(.sf-vue-total) .sf-vue-bloc--total,
+.sf-carte:not(.sf-vue-habitant) .sf-vue-bloc--habitant {
+  display: none;
+}
+/* Phrase de lecture sous le graphique */
+.sf-lecture {
+  margin: 0.6rem 0 0;
+  font-size: 0.9rem;
+  line-height: 1.45;
+  color: var(--mbl-ink);
+}
+/* Pictogramme d'une série dans la légende */
+.sf-legende-picto {
+  display: inline-flex;
+  width: 15px;
+  height: 15px;
+  margin-right: 0.15rem;
+}
+.sf-legende-picto svg {
+  width: 15px;
+  height: 15px;
+}
+
+/* « Sur 100 € investis » : barres empilées horizontales */
+.sf-cents {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  margin-top: 0.8rem;
+}
+.sf-cent {
+  display: grid;
+  grid-template-columns: 5.5rem minmax(0, 1fr);
+  align-items: center;
+  gap: 0.6rem;
+}
+.sf-cent-libelle {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--mbl-muted);
+}
+.sf-cent-barre {
+  display: flex;
+  height: 2.1rem;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #f4ece0;
+}
+.sf-cent-part {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2px;
+  font-size: 0.78rem;
+  font-weight: 650;
+  color: #2b2420;
+  white-space: nowrap;
+  overflow: hidden;
+  cursor: help;
+}
+
+/* Impôts locaux : bilan « la base ou le taux ? » sur la période */
+.il-bilan-phrase { margin: 0.4rem 0 0.9rem; font-size: 0.98rem; line-height: 1.5; color: #2b2420; }
+.il-bilan { display: grid; gap: 0.7rem; margin-bottom: 0.8rem; }
+.il-bilan-ligne { display: grid; grid-template-columns: 8.5rem 1fr auto; align-items: center; gap: 0.7rem; }
+.il-bilan-nom { font-size: 0.9rem; color: #5c524a; }
+.il-bilan-piste { height: 1.1rem; background: #f4efe7; border-radius: 4px; overflow: hidden; }
+.il-bilan-barre { display: block; height: 100%; border-radius: 4px; min-width: 2px; }
+.il-bilan-negatif { opacity: 0.55; background-image: repeating-linear-gradient(45deg, rgba(255,255,255,.5) 0 3px, transparent 3px 6px); }
+.il-bilan-valeur { font-variant-numeric: tabular-nums; font-size: 0.95rem; color: #2b2420; min-width: 5.5rem; text-align: right; }
+.il-bilan-detail { margin-top: 0.4rem; }
+@media (max-width: 560px) { .il-bilan-ligne { grid-template-columns: 1fr auto; } .il-bilan-piste { grid-column: 1 / -1; grid-row: 2; } }
+
+/* Ligne des bascules d'une tuile ; case « Valeurs » */
+.sf-commandes-tuile {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0.7rem 0 0.1rem;
+}
+.sf-commandes-tuile .sf-vue {
+  margin: 0;
+}
+.gt-valeurs {
+  font-size: 10.5px;
+}
+.gt-valeur {
+  font-weight: 600;
+  font-family: inherit;
+  paint-order: stroke;
+  stroke: #fff;
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+.sf-sans-valeurs .gt-valeurs,
+.sf-carte:has(.sf-bascule-valeurs input:not(:checked)) .gt-valeurs {
+  display: none;
+}
+
+/* Menu « + Comparer » en bout de légende (menu_comparer(), R/mod_dette.R) */
+.sf-comparer {
+  position: relative;
+  align-self: center;
+}
+.sf-comparer-bouton {
+  list-style: none;
+  cursor: pointer;
+  font-size: 0.78rem;
+  color: var(--mbl-muted);
+  border-bottom: 1px dotted currentColor;
+  line-height: 1.2;
+}
+.sf-comparer-bouton::-webkit-details-marker { display: none; }
+.sf-comparer-bouton:hover,
+.sf-comparer-bouton:focus-visible,
+.sf-comparer[open] > .sf-comparer-bouton { color: var(--mbl-accent); outline: none; }
+.sf-comparer-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  min-width: 230px;
+  padding: 0.6rem 0.75rem;
+  background: #fff;
+  border: 1px solid var(--ve-trait);
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(43, 36, 32, 0.14);
+}
+.sf-comparer-choix {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0;
+  font-size: 0.82rem;
+  font-weight: 400;
+  color: var(--mbl-ink);
+  cursor: pointer;
+  white-space: nowrap;
+}
+@media (max-width: 640px) {
+  .sf-comparer-menu { left: auto; right: 0; min-width: 0; }
+  .sf-comparer-choix { white-space: normal; }
+}
+
+/* Impôts locaux, tuile des taux : impôts à taux voté sans série */
+.il-taux-autres ul { margin: 0.4rem 0 0.3rem; padding-left: 1.1rem; font-size: 0.84rem; line-height: 1.45; }
+.il-taux-autres li { margin: 0.15rem 0; color: var(--mbl-ink); }
+.il-taux-autres .sf-explication { margin-top: 0.3rem; }
+
+/* Impôts locaux, tuile « la base ou le taux ? » : choix des impôts */
+.il-bt-impots {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0.7rem 0 0.2rem;
+  font-size: 0.8rem;
+  color: var(--ve-discret);
+}
+.il-bt-impots-titre { font-weight: 600; }
+.il-bt-impots--seul { display: block; }
+.il-bilan-phrase { margin: 0.6rem 0 0.2rem; font-size: 0.88rem; line-height: 1.45; color: var(--mbl-ink); }
+
+/* Valeur de légende d'un seul tenant (« +2,8 % en 2025 ») ; le nom passe
+   à la ligne s'il le faut */
+.sf-legende-valeur { white-space: nowrap; }
+/* Barre « sur 100 € » : le chiffre s'efface si le segment est trop étroit */
+.sf-cent-part { container-type: inline-size; }
+@container (max-width: 34px) {
+  .sf-cent-part > span { display: none; }
+}
+@media (max-width: 520px) {
+  .sf-cent { grid-template-columns: 4.6rem minmax(0, 1fr); gap: 0.45rem; }
+  .sf-cent-libelle { font-size: 0.78rem; white-space: nowrap; }
+  .sf-cent-part { font-size: 0.72rem; }
+}
+
+/* Repli « Pour aller plus loin » : la flèche reste devant le titre, même
+   quand il passe sur deux lignes */
+.sf-plus-loin > summary { position: relative; padding-left: 1.15rem; }
+.sf-plus-loin > summary::before { position: absolute; left: 0.1rem; top: 0.3rem; }
+
+@media (max-width: 520px) {
+  /* Catégories du classement : une par ligne */
+  .il-palmares-categories { grid-template-columns: minmax(0, 1fr); }
+  /* Filtres « Qui paie » : quatre segments qui tiennent dans la tuile */
+  .il-contrib-filtres { display: flex; flex-wrap: wrap; justify-content: center; border-radius: 14px; }
+  .il-contrib-filtres button { padding: 0.2rem 0.4rem; font-size: 0.72rem; gap: 0.25rem; }
+}

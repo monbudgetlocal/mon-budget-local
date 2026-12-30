@@ -1,0 +1,221 @@
+/* Export d'une rubrique en PDF (www/export_pdf.js). La fenêtre reprend le
+   dessin de l'export image (www/export_image.css, classes exi-*). */
+
+.exp-fenetre { width: min(1240px, 100%); height: 100%; }
+.exp-fenetre .exi-corps { grid-template-columns: minmax(0, 1fr) 360px; }
+
+/* ---- Aperçu : les feuilles, réduites à la largeur de la colonne ---- */
+.exp-apercu {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  padding: 20px;
+}
+.exp-apercu-page {
+  flex: none;
+  overflow: hidden;
+  box-shadow: 0 2px 10px rgba(43, 36, 32, 0.16);
+  background: #fff;
+}
+.exp-apercu-echelle { transform-origin: 0 0; }
+
+/* Choix longs (« Recettes et dépenses ») : sur une seule ligne */
+.exp-fenetre .exi-reglages .rd-segments { flex-wrap: nowrap; }
+.exp-fenetre .exi-reglages .rd-segments button { padding-left: 0.5rem; padding-right: 0.5rem; white-space: nowrap; }
+
+/* ---- Liste des tuiles ---- */
+.exp-tous { display: flex; gap: 0.4rem; margin: 0.2rem 0 0.1rem; }
+.exp-liste { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.35rem; }
+.exp-tuile {
+  border: 1px solid var(--ve-trait);
+  border-radius: 10px;
+  background: #fff;
+}
+.exp-tuile--off .exp-tuile-nom span { color: var(--ve-discret); text-decoration: line-through; }
+.exp-tuile-tete {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.35rem 0.45rem;
+}
+.exp-tuile-nom {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex: 1;
+  min-width: 0;
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.exp-tuile-nom span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.exp-tuile-nom input { flex: none; }
+.exp-tuile, .exp-tuile-tete { min-width: 0; }
+.exp-tuile-tete > .exp-mini { flex: none; }
+.exp-mini svg { width: 15px; height: 15px; }
+.exp-mini {
+  all: unset;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 26px;
+  height: 26px;
+  padding: 0 0.35rem;
+  border: 1px solid var(--ve-trait);
+  border-radius: 8px;
+  font-size: 0.8rem;
+  color: var(--mbl-ink);
+  cursor: pointer;
+}
+.exp-mini:hover:not(:disabled) { border-color: var(--mbl-accent); color: var(--mbl-accent); }
+.exp-mini:disabled { opacity: 0.35; cursor: default; }
+.exp-mini[aria-expanded="true"] { background: var(--mbl-accent); border-color: var(--mbl-accent); color: #fff; }
+.exp-tuile-reglages {
+  display: grid;
+  gap: 0.45rem;
+  padding: 0.5rem 0.6rem 0.6rem;
+  border-top: 1px solid var(--ve-trait);
+  background: #fcfaf6;
+  border-radius: 0 0 10px 10px;
+}
+
+/* ---- Feuille : page imprimée (dimensions posées par le script) ---- */
+.exp-feuille {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: #fff;
+  color: var(--mbl-ink);
+}
+.exp-tete,
+.exp-pied {
+  flex: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  font-size: 9.5px;
+  color: var(--ve-discret);
+}
+.exp-tete { border-bottom: 1px solid var(--ve-trait); margin-bottom: 8px; }
+.exp-tete-nom { font-weight: 700; color: var(--mbl-accent); }
+.exp-pied { border-top: 1px solid var(--ve-trait); margin-top: auto; }
+.exp-corps {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-height: 0;
+}
+.exp-rangee { display: block; }
+.exp-rangee--2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: start; }
+
+/* Blocs : tuile encadrée, sans boutons ni question grise */
+.exp-bloc.exi-cadre,
+.exp-bloc {
+  box-sizing: border-box;
+  break-inside: avoid;
+}
+.exp-bloc--tuile.exi-cadre {
+  padding: 12px 14px;
+  border: 1px solid var(--ve-trait);
+  border-radius: 10px;
+}
+.exp-bloc--bref,
+.exp-bloc--sources { font-size: 0.85rem; }
+.exp-bloc--sources .ve-sources-plus { display: none; }
+.exp-bloc--sources summary { list-style: none; }
+.exp-bloc--sources summary::-webkit-details-marker { display: none; }
+.exp-bloc .ve-carte-actions,
+.exp-bloc .dirfi,
+.exp-bloc .ve-image { display: none !important; }
+
+/* Recettes et dépenses : mosaïque ou tableau, à une hauteur fixe (celle de
+   l'écran n'a pas de sens sur le papier) */
+.exp-scene-tete { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin-bottom: 8px; font-size: 0.8rem; color: var(--mbl-muted); }
+.exp-scene-tete .ve-titre { margin: 0; padding: 0; color: var(--mbl-ink); }
+.exp-bloc .rd-scene { height: 480px; animation: none; }
+.exp-bloc .rd-renvoi { display: none; }
+.exp-bloc .rd-scene.rd-scene--portrait { height: 700px; max-height: none; aspect-ratio: auto; }
+.exp-bloc .rd-tableau-cadre { max-height: none; overflow: visible; animation: none; }
+
+/* Textes « Comprendre » sous la tuile */
+.exp-comprendre {
+  display: grid;
+  gap: 6px;
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--ve-trait);
+  font-size: 0.8rem;
+  line-height: 1.45;
+}
+.exp-comprendre p { margin: 0; }
+.exp-comprendre-section { display: grid; gap: 2px; }
+.exp-comprendre-titre {
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--mbl-muted);
+}
+
+/* Page de titre */
+.exp-titre { display: flex; flex-direction: column; gap: 10px; padding-top: 18%; }
+.exp-titre-marque {
+  margin: 0;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--mbl-accent);
+}
+.exp-titre h1 { margin: 0; font-size: 2.2rem; line-height: 1.1; }
+.exp-titre-rubrique { margin: 0; font-size: 1.15rem; font-weight: 600; }
+.exp-titre-description { margin: 0; font-size: 0.9rem; color: var(--ve-discret); }
+.exp-sommaire-tete {
+  margin: 28px 0 0;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--mbl-muted);
+}
+.exp-sommaire { margin: 0; padding-left: 1.3rem; display: grid; gap: 4px; font-size: 0.92rem; }
+.exp-sommaire li::marker { color: var(--ve-discret); }
+.exp-sommaire li { padding-left: 0.2rem; }
+.exp-sommaire li > span { display: inline; }
+.exp-sommaire-page { float: right; font-variant-numeric: tabular-nums; color: var(--ve-discret); }
+.exp-titre-date { margin: 28px 0 0; font-size: 0.78rem; color: var(--ve-discret); }
+.exp-vide { margin: 2rem 0; text-align: center; color: var(--ve-discret); }
+
+/* Mesure des blocs, hors écran */
+.exp-mesure {
+  position: absolute;
+  left: -20000px;
+  top: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.exp-mesure > .exp-bloc { margin-bottom: 14px; }
+
+/* ---- Impression ---- */
+@media screen {
+  #exp-impression { display: none; }
+}
+@media print {
+  body.exp-imprime { margin: 0 !important; padding: 0 !important; background: #fff !important; }
+  body.exp-imprime > *:not(#exp-impression) { display: none !important; }
+  #exp-impression { display: block; }
+  #exp-impression .exp-feuille { break-after: page; page-break-after: always; }
+  #exp-impression .exp-feuille:last-child { break-after: auto; page-break-after: auto; }
+  #exp-impression,
+  #exp-impression * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+
+@media (max-width: 760px) {
+  .exp-fenetre .exi-corps { grid-template-columns: 1fr; }
+  .exp-apercu { padding: 12px; }
+}

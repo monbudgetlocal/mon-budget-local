@@ -1,0 +1,16 @@
+# Scripts de préparation et sources : inutiles à l'application déployée
+01_collectivites_reference.R
+02_formules_ofgl.R
+03_plans_comptes_73.R
+04_parts_locaux_tf.R
+05_plan_comptes_m57.R
+06_pilotabilite_m57.R
+07_fonctions_m57.R
+08_banatic.R
+09_prechauffer_cache.R
+banatic_domaines.csv
+pilotabilite_m57.csv
+regles_pilotabilite.csv
+09_progression.R
+09_selection_cache.R
+10_beta_test.R

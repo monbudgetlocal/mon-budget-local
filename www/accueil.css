@@ -1,0 +1,221 @@
+/* Page d'accueil — Mon budget local */
+
+:root {
+  /* Palette "Encre & terre cuite" : terracotta des plans cadastraux pour
+     le citoyen, sur un fond ivoire chaud plutôt que le gris-bleu froid habituel des apps. */
+  --mbl-citoyen: #b5542d;
+  --mbl-citoyen-soft: #f3e3d8;
+  /* Vert olive des cartes topographiques pour le mode exploration */
+  --mbl-exploration: #5a6e3a;
+  --mbl-exploration-soft: #e8ebdb;
+  --mbl-ink: #2b2420;
+  --mbl-muted: #6b5d52;
+}
+
+html {
+  min-height: 100%;
+}
+
+body {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #faf6f1 0%, #ffffff 55%);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  margin: 0;
+}
+
+button {
+  font-family: inherit;
+}
+
+.accueil-container {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 6vh 1.5rem 5vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.accueil-hero {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.accueil-hero h1 {
+  font-size: 2.4rem;
+  font-weight: 700;
+  color: var(--mbl-ink);
+  margin-bottom: 0.6rem;
+  letter-spacing: -0.01em;
+}
+
+.accueil-tagline {
+  font-size: 1.1rem;
+  color: var(--mbl-muted);
+  margin: 0;
+}
+
+.tiles-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.75rem;
+  justify-content: center;
+  width: 100%;
+}
+
+.tile-card {
+  display: block;
+  flex: 1 1 320px;
+  max-width: 400px;
+  text-align: left;
+  background: #ffffff;
+  border: 1px solid #e7ded2;
+  border-radius: 18px;
+  padding: 1.75rem 1.9rem;
+  text-decoration: none;
+  color: inherit;
+  box-shadow: 0 2px 10px rgba(60, 45, 30, 0.04);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+  cursor: pointer;
+}
+
+.tile-card:hover,
+.tile-card:focus {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 28px rgba(60, 45, 30, 0.10);
+  outline: none;
+}
+
+.tile-card:active {
+  transform: translateY(-1px);
+}
+
+.tile-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1rem;
+}
+
+.tile-icon svg {
+  width: 24px;
+  height: 24px;
+}
+
+.tile-card--citoyen .tile-icon {
+  background: var(--mbl-citoyen-soft);
+  color: var(--mbl-citoyen);
+}
+
+.tile-card--citoyen:hover {
+  border-color: var(--mbl-citoyen);
+}
+
+.tile-card--exploration .tile-icon {
+  background: var(--mbl-exploration-soft);
+  color: var(--mbl-exploration);
+}
+
+.tile-card--exploration:hover {
+  border-color: var(--mbl-exploration);
+}
+
+/* Trois tuiles de mode côte à côte sur la page d'accueil, ou empilées
+   sur écran étroit (jamais 2 + 1). */
+.accueil-container .tiles-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 340px));
+  justify-content: center;
+  gap: 1.25rem;
+}
+.accueil-container .tile-card {
+  max-width: none;
+  padding: 1.6rem;
+}
+@media (max-width: 820px) {
+  .accueil-container .tiles-row {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 460px;
+    margin: 0 auto;
+  }
+}
+
+.tile-card h2 {
+  font-size: 1.25rem;
+  font-weight: 650;
+  color: var(--mbl-ink);
+  margin: 0 0 0.5rem;
+}
+
+.tile-card p {
+  font-size: 0.95rem;
+  color: var(--mbl-muted);
+  margin: 0;
+  line-height: 1.5;
+}
+
+.accueil-description {
+  margin-top: 3.5rem;
+  padding-top: 2rem;
+  border-top: 1px solid #ece3d7;
+  max-width: 640px;
+  text-align: center;
+}
+
+.accueil-description p {
+  font-size: 0.92rem;
+  color: var(--mbl-muted);
+  line-height: 1.6;
+  margin: 0;
+}
+
+@media (max-width: 640px) {
+  .accueil-hero h1 {
+    font-size: 1.9rem;
+  }
+  .tile-card,
+  .accueil-container .tile-card {
+    max-width: 100%;
+  }
+}
+
+/* Mode pas encore ouvert (version bêta) : tuile grisée, non cliquable */
+.tile-card--bientot {
+  position: relative;
+  cursor: default;
+  background: #f7f3ee;
+  box-shadow: none;
+}
+.tile-card--bientot > *:not(.tile-bientot) {
+  opacity: 0.5;
+}
+.tile-card--bientot:hover,
+.tile-card--bientot:focus {
+  transform: none;
+  box-shadow: none;
+  border-color: #e7ded2;
+}
+.tile-bientot {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  background: #ece3d7;
+  color: var(--mbl-muted);
+  font-size: 0.75rem;
+  font-weight: 650;
+  letter-spacing: 0.02em;
+}
+
+/* Mode ouvert en version bêta (une partie des rubriques publiée) */
+.tile-card:has(.tile-beta) {
+  position: relative;
+}
+.tile-beta {
+  background: #eef0e4;
+  color: #4f5d2f;
+}

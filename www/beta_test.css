@@ -1,0 +1,203 @@
+/* Bouton « Bêta test » et panneau de remarque (R/beta_test.R) */
+.bt-ui, .bt-ui * { box-sizing: border-box; }
+.bt-ui[hidden], .bt-ui [hidden] { display: none !important; }
+
+.bt-bouton {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 1900;
+  min-height: 44px;
+  padding: 0 1.1rem;
+  border: 0;
+  border-radius: 999px;
+  background: #8f3f20;
+  color: #fff;
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 700;
+  box-shadow: 0 4px 14px rgba(43, 36, 32, 0.25);
+  cursor: pointer;
+}
+.bt-bouton:hover { background: #75331a; }
+
+.bt-panneau {
+  position: fixed;
+  right: 16px;
+  bottom: 72px;
+  z-index: 1950;
+  width: min(380px, calc(100vw - 32px));
+  max-height: calc(100vh - 90px);
+  max-height: calc(100dvh - 90px);
+  overflow-y: auto;
+  padding: 1rem 1.1rem;
+  border: 1px solid #e4dbd0;
+  border-radius: 14px;
+  background: #fff;
+  color: var(--mbl-ink);
+  font-size: 0.95rem;
+  line-height: 1.4;
+  box-shadow: 0 12px 36px rgba(43, 36, 32, 0.25);
+}
+.bt-tete { display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.4rem; }
+.bt-tete h2 { margin: 0; font-size: 1.1rem; font-weight: 700; }
+.bt-fermer {
+  width: 36px;
+  height: 36px;
+  margin-right: -0.5rem;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--mbl-ink);
+  font-size: 1.4rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.bt-fermer:hover { background: #f5efe7; }
+
+.bt-choix { min-width: 0; margin: 0 0 0.8rem; padding: 0; border: 0; }
+.bt-choix legend,
+.bt-message > span {
+  display: block;
+  float: none;
+  width: auto;
+  margin: 0 0 0.35rem;
+  padding: 0;
+  border: 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+.bt-options { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.bt-option { position: relative; margin: 0; cursor: pointer; }
+.bt-option input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+.bt-option span {
+  display: block;
+  padding: 0.45rem 0.75rem;
+  border: 1px solid #d9cec0;
+  border-radius: 10px;
+  background: #fff;
+  font-size: 0.9rem;
+  font-weight: 400;
+}
+.bt-option:hover span { border-color: #8f3f20; }
+.bt-option input:checked + span { border-color: #8f3f20; background: var(--mbl-citoyen-soft); color: #75331a; font-weight: 600; }
+.bt-option input:focus-visible + span { outline: 2px solid #8f3f20; outline-offset: 2px; }
+
+.bt-cible {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin: -0.3rem 0 0.8rem;
+  padding: 0.45rem 0.7rem;
+  border-radius: 8px;
+  background: #f8f3ec;
+  font-size: 0.88rem;
+}
+.bt-cible span { min-width: 0; overflow-wrap: anywhere; }
+.bt-lien {
+  flex: none;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #8f3f20;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.bt-message { display: block; width: 100%; margin: 0 0 0.5rem; }
+/* 16 px : en dessous, l'iPhone agrandit la page à la saisie */
+.bt-message textarea {
+  display: block;
+  width: 100%;
+  min-height: 84px;
+  padding: 0.5rem 0.65rem;
+  border: 1px solid #d9cec0;
+  border-radius: 10px;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 400;
+  resize: vertical;
+}
+.bt-message textarea:focus { outline: 2px solid #8f3f20; border-color: transparent; }
+.bt-aide { margin: 0 0 0.6rem; color: var(--mbl-muted); font-size: 0.83rem; }
+.bt-saisie > .bt-aide:last-child { margin: 0.6rem 0 0; }
+.bt-erreur { margin: 0 0 0.6rem; color: #a3260f; font-size: 0.88rem; font-weight: 600; }
+.bt-erreur:empty { display: none; }
+.bt-erreur a { color: inherit; text-decoration: underline; }
+.bt-envoyer,
+.bt-secondaire {
+  width: 100%;
+  min-height: 44px;
+  border: 1px solid #8f3f20;
+  border-radius: 10px;
+  background: #8f3f20;
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.bt-envoyer:hover { background: #75331a; }
+.bt-envoyer:disabled { opacity: 0.7; cursor: default; }
+.bt-secondaire { background: #fff; color: #8f3f20; }
+.bt-bouton:focus-visible, .bt-fermer:focus-visible, .bt-lien:focus-visible,
+.bt-envoyer:focus-visible, .bt-secondaire:focus-visible { outline: 2px solid #8f3f20; outline-offset: 2px; }
+
+/* Choix d'un élément de la page */
+.bt-consigne {
+  position: fixed;
+  top: 12px;
+  left: 50%;
+  z-index: 2200;
+  display: flex;
+  gap: 1rem;
+  width: max-content;
+  max-width: calc(100vw - 24px);
+  padding: 0.7rem 1rem;
+  border-radius: 10px;
+  background: var(--mbl-ink);
+  color: #fff;
+  font-size: 0.95rem;
+  transform: translateX(-50%);
+}
+.bt-consigne .bt-lien { color: #fff; }
+.bt-cadre {
+  position: fixed;
+  z-index: 2190;
+  border: 2px solid #8f3f20;
+  border-radius: 4px;
+  background: rgba(143, 63, 32, 0.08);
+  pointer-events: none;
+}
+body.bt-pointage, body.bt-pointage * { cursor: crosshair !important; }
+
+/* Lien du bandeau, présenté comme les autres liens */
+.mbl-beta-lien {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #8f3f20;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* Téléphone : au-dessus du bouton des années, centré en bas */
+@media (max-width: 767px) {
+  .bt-bouton { right: 12px; bottom: calc(4.6rem + env(safe-area-inset-bottom)); }
+  .bt-panneau {
+    right: 0;
+    left: 0;
+    bottom: 0;
+    width: auto;
+    max-height: 88vh;
+    max-height: 88dvh;
+    padding-bottom: calc(1rem + env(safe-area-inset-bottom));
+    border-radius: 16px 16px 0 0;
+  }
+}
+@media print { .bt-ui { display: none !important; } }

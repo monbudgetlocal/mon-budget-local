@@ -1,0 +1,16 @@
+Type: Project
+Package: monbudgetlocal
+Title: Mon budget local
+Description: Outil ouvert d'analyse financière des collectivités locales
+    françaises, en R Shiny. Ce fichier ne sert qu'à déclarer les
+    dépendances (lues par renv) : le projet n'est pas un paquet R.
+Version: 0.0.1
+License: EUPL-1.2
+Encoding: UTF-8
+Imports:
+    curl,
+    shiny
+Suggests:
+    readxl,
+    testthat (>= 3.0.0),
+    watcher

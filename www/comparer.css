@@ -1,0 +1,377 @@
+/* Rubrique « Comparer » (R/mod_comparer.R) */
+
+/* Choix du groupe ------------------------------------------------------- */
+.cmp-groupe {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.8rem;
+  margin: 0.2rem 0 1rem;
+}
+.cmp-groupe-libelle {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--mbl-muted);
+}
+.cmp-choix {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  flex-basis: 100%;
+}
+.cmp-puce {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.2rem 0.3rem 0.2rem 0.65rem;
+  border-radius: 999px;
+  background: #fff;
+  border: 1px solid #e7ded2;
+  border-left: 4px solid var(--puce);
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+.cmp-puce-retirer {
+  all: unset;
+  cursor: pointer;
+  width: 1.3rem;
+  height: 1.3rem;
+  border-radius: 50%;
+  text-align: center;
+  line-height: 1.3rem;
+  color: var(--mbl-muted);
+}
+.cmp-puce-retirer:hover {
+  background: var(--mbl-citoyen-soft);
+  color: var(--mbl-citoyen);
+}
+.cmp-recherche {
+  position: relative;
+  width: 16rem;
+  max-width: 100%;
+}
+.cmp-recherche-champ {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 0.3rem 0.7rem;
+  border: 1px dashed #cdbfae;
+  border-radius: 999px;
+  background: #fff;
+  font: inherit;
+  font-size: 0.84rem;
+}
+.cmp-recherche-champ:focus {
+  outline: none;
+  border-style: solid;
+  border-color: var(--mbl-citoyen);
+}
+.cmp-suggestion {
+  all: unset;
+  box-sizing: border-box;
+  display: flex;
+  justify-content: space-between;
+  gap: 0.6rem;
+  width: 100%;
+  padding: 0.45rem 0.8rem;
+  font-size: 0.84rem;
+  cursor: pointer;
+}
+.cmp-suggestion:hover,
+.cmp-suggestion:focus {
+  background: var(--mbl-citoyen-soft);
+}
+.cmp-suggestions .mbl-suggestion-pop {
+  color: var(--mbl-muted);
+  white-space: nowrap;
+}
+.cmp-vide {
+  padding: 2rem 1rem;
+  text-align: center;
+  color: var(--mbl-muted);
+}
+
+/* Réglettes ------------------------------------------------------------- */
+.cmp-legende {
+  gap: 0.4rem 1.2rem;
+  font-size: 0.8rem;
+  color: var(--mbl-muted);
+}
+.cmp-legende-el {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.cmp-pt {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--mbl-citoyen);
+  border: 2px solid #fff;
+  box-shadow: 0 0 0 1px var(--mbl-citoyen);
+}
+.cmp-bd {
+  width: 22px;
+  height: 8px;
+  border-radius: 4px;
+  background: #cbbfb1;
+}
+.cmp-md {
+  width: 2px;
+  height: 14px;
+  background: var(--mbl-ink);
+}
+.cmp-regles {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-top: 0.6rem;
+}
+.cmp-regle-tete {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.8rem;
+}
+.cmp-regle-nom {
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+.cmp-regle-question {
+  display: block;
+  font-weight: 400;
+  font-size: 0.78rem;
+  color: var(--mbl-muted);
+}
+.cmp-regle-valeur {
+  font-weight: 700;
+  font-size: 1rem;
+  white-space: nowrap;
+  color: var(--mbl-citoyen);
+}
+.cmp-regle-valeur.cmp-vigilance { color: #a87a1c; }
+.cmp-regle-valeur.cmp-alerte { color: #c9493b; }
+.cmp-regle-piste {
+  position: relative;
+  height: 12px;
+  margin: 0.45rem 6px 0.15rem;
+  border-radius: 6px;
+  background: #f1ebe3;
+}
+.cmp-regle-bande {
+  position: absolute;
+  top: 2px;
+  bottom: 2px;
+  border-radius: 4px;
+  background: #cbbfb1;
+}
+.cmp-regle-mediane {
+  position: absolute;
+  top: -3px;
+  width: 2px;
+  height: 18px;
+  margin-left: -1px;
+  background: var(--mbl-ink);
+}
+.cmp-regle-point,
+.cmp-regle-autre {
+  position: absolute;
+  top: 50%;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+.cmp-regle-point {
+  z-index: 2;
+  width: 14px;
+  height: 14px;
+  background: var(--mbl-citoyen);
+  border: 2px solid #fff;
+  box-shadow: 0 0 0 1px var(--mbl-citoyen), 0 1px 3px rgba(0, 0, 0, 0.2);
+  animation: cmp-glisse 0.5s ease-out both;
+}
+.cmp-regle-autre {
+  width: 10px;
+  height: 10px;
+  background: var(--puce, #8c7d6e);
+  border: 2px solid #fff;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.12);
+}
+@keyframes cmp-glisse {
+  from { opacity: 0; transform: translate(-50%, -50%) scale(0.4); }
+  to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+}
+.cmp-regle-bornes {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.72rem;
+  color: #9a8c80;
+}
+.cmp-regle-phrase {
+  margin: 0.15rem 0 0;
+  font-size: 0.84rem;
+  line-height: 1.35;
+}
+
+/* Face à face ----------------------------------------------------------- */
+.cmp-face-defile {
+  overflow-x: auto;
+  margin-top: 0.6rem;
+}
+.cmp-face {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.84rem;
+}
+.cmp-face th,
+.cmp-face td {
+  padding: 0.4rem 0.45rem;
+  text-align: right;
+  vertical-align: top;
+}
+.cmp-face thead th {
+  border-bottom: 2px solid #e7ded2;
+  vertical-align: bottom;
+  font-weight: 700;
+  box-shadow: inset 0 3px 0 var(--puce);
+  padding-top: 0.55rem;
+}
+.cmp-face thead th.cmp-face-coin {
+  box-shadow: none;
+  text-align: left;
+  color: var(--mbl-muted);
+  font-weight: 600;
+}
+.cmp-face-nom {
+  display: block;
+  line-height: 1.2;
+}
+.cmp-face-pop {
+  display: block;
+  font-weight: 400;
+  font-size: 0.72rem;
+  color: var(--mbl-muted);
+}
+.cmp-face tbody th {
+  text-align: left;
+  font-weight: 600;
+}
+.cmp-face tbody tr {
+  cursor: pointer;
+  border-bottom: 1px solid #f1ebe3;
+}
+.cmp-face tbody tr:hover {
+  background: #faf6f1;
+}
+.cmp-face tbody tr.actif {
+  background: var(--mbl-citoyen-soft);
+}
+.cmp-face tbody tr.actif th {
+  color: var(--mbl-citoyen);
+}
+.cmp-face tbody tr:focus-visible {
+  outline: 2px solid var(--mbl-citoyen);
+  outline-offset: -2px;
+}
+.cmp-face td.cmp-face-moi .cmp-face-valeur {
+  color: var(--mbl-citoyen);
+}
+.cmp-face-valeur {
+  font-weight: 700;
+  white-space: nowrap;
+}
+.cmp-face .ve-courbe {
+  height: 14px;
+  margin: 0.2rem 0 0;
+  min-width: 56px;
+}
+.cmp-face .ve-courbe polyline {
+  stroke: var(--puce);
+}
+.cmp-face .ve-courbe svg {
+  height: 16px;
+}
+.cmp-face .ve-courbe-point {
+  width: 5px;
+  height: 5px;
+  margin: -2.5px 0 0 -2.5px;
+  background: var(--puce);
+}
+.cmp-face-courbes {
+  margin-top: 0.8rem;
+}
+.cmp-face-courbe-titre {
+  margin: 0;
+  font-weight: 700;
+  font-size: 0.88rem;
+}
+.cmp-face-courbe-titre span {
+  display: block;
+  font-weight: 400;
+  font-size: 0.78rem;
+  color: var(--mbl-muted);
+}
+.cmp-face-courbe.cmp-entree {
+  animation: cmp-apparait 0.35s ease-out;
+}
+@keyframes cmp-apparait {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* À garder en tête ------------------------------------------------------ */
+.cmp-groupe-compo p {
+  margin: 0.6rem 0 0;
+  font-size: 0.88rem;
+}
+.cmp-groupe-liste {
+  color: var(--mbl-muted);
+}
+.cmp-precautions {
+  margin: 0.8rem 0 0;
+  padding-left: 1.1rem;
+  font-size: 0.86rem;
+  line-height: 1.45;
+}
+.cmp-precautions li + li {
+  margin-top: 0.45rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cmp-regle-point,
+  .cmp-face-courbe.cmp-entree {
+    animation: none;
+  }
+}
+
+/* Avertissement : compétences différentes (R/mod_intercommunalite.R) */
+.cmp-competences {
+  margin-top: 0.9rem;
+  padding: 0.6rem 0.8rem;
+  border-left: 3px solid #a0702a;
+  background: #fbf5ea;
+  border-radius: 0 8px 8px 0;
+  font-size: 0.84rem;
+}
+.cmp-competences-titre {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-weight: 600;
+  margin: 0 0 0.25rem;
+}
+.cmp-competences-titre svg { width: 1rem; height: 1rem; }
+.cmp-competences-texte { margin: 0.2rem 0; color: #5b4f45; }
+.cmp-competences ul { margin: 0.3rem 0; padding-left: 1.1rem; }
+.cmp-competences li { margin: 0.15rem 0; }
+
+/* Choix du groupe : quatre segments sur deux colonnes sur téléphone */
+@media (max-width: 520px) {
+  .mbl-segments.cmp-segments {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: 100%;
+    box-sizing: border-box;
+    border-radius: 14px;
+  }
+  .mbl-segments.cmp-segments button { border-radius: 11px; white-space: normal; line-height: 1.2; }
+}
